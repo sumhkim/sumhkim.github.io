@@ -1007,6 +1007,7 @@
   var refreshTimer = null;
   var reconnectTimer = null;
   var toastTimer = null;
+  var chatBooted = false;
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1487,8 +1488,15 @@
     }
 
     body.innerHTML = html;
-    if (nearBottom) body.scrollTop = body.scrollHeight;
-    else body.scrollTop = prevTop;
+    if (!chatBooted) {
+      // 첫 화면에서는 오늘의 기록 맨 위(날짜 구분선)부터 보여 줘요.
+      chatBooted = true;
+      body.scrollTop = 0;
+    } else if (nearBottom) {
+      body.scrollTop = body.scrollHeight;
+    } else {
+      body.scrollTop = prevTop;
+    }
 
     var banner = document.getElementById('seedBanner');
     if (banner) banner.hidden = !(state.status === 'connected' && !split.hasSeed);
