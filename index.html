@@ -1008,6 +1008,7 @@
   var reconnectTimer = null;
   var toastTimer = null;
   var chatBooted = false;
+  var lastRenderedCount = 0;
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1478,6 +1479,7 @@
     }
 
     var all = split.log.concat(split.live);
+    var total = all.length;
     var hasMuse = all.some(function (m) { return m.senderId === 'muse'; });
     if (!hasMuse) {
       html += '<div class="sys-note">' +
@@ -1492,11 +1494,13 @@
       // 첫 화면에서는 오늘의 기록 맨 위(날짜 구분선)부터 보여 줘요.
       chatBooted = true;
       body.scrollTop = 0;
-    } else if (nearBottom) {
+    } else if (total > lastRenderedCount && nearBottom) {
+      // 새 메모가 생겼고 보고 있던 위치가 맨 아래 근처일 때만 따라 내려가요.
       body.scrollTop = body.scrollHeight;
     } else {
       body.scrollTop = prevTop;
     }
+    lastRenderedCount = total;
 
     var banner = document.getElementById('seedBanner');
     if (banner) banner.hidden = !(state.status === 'connected' && !split.hasSeed);
