@@ -10,4 +10,4 @@
  * 페이지 상단의 [🔗 파이어베이스 연동] 버튼으로 주소를 넣어 저장할 수도 있어요.
  * 주소 끝에 ?db=https://... 를 붙여 여는 방법도 있어요.
  */
-window.FIREBASE_DB_URL = "";
+window.FIREBASE_DB_URL = "https://sumhkim-office-default-rtdb.firebaseio.com";
