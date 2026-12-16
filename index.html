@@ -14,7 +14,7 @@
   (function () {
     try {
       var t = localStorage.getItem('site_theme');
-      if (t === 'lavender' || t === 'mint' || t === 'sky' || t === 'peach' || t === 'dark') {
+      if (t === 'lavender' || t === 'mint' || t === 'sky' || t === 'peach' || t === 'dark' || t === 'acnh') {
         document.documentElement.setAttribute('data-theme', t);
       }
     } catch (e) {}
@@ -282,6 +282,70 @@
     --shadow-rgb: 0, 0, 0; --room-hover-rgb: 130, 108, 230;
     --shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .25);
   }
+  /* 🍃 동물의 숲 — 따뜻한 크림·우드 톤 + 나뭇잎 민트 */
+  :root[data-theme="acnh"] {
+    color-scheme: light;
+    --ink: #3b3222; --ink-2: #5a4c35; --muted: #8a7a60; --soft: #a99b82;
+    --line: #e3d4b6; --card: #fffdf7;
+    --lav: #40916c; --lav-2: #74c69d; --pink: #e5b23a;
+    --mint: #52b788; --amber: #e5b23a; --red: #d4744f;
+    --accent: #52b788; --accent-rgb: 82, 183, 136;
+    --accent-2: #74c69d; --accent-2-rgb: 116, 198, 157;
+    --accent-3: #95d5b2;
+    --accent-deep: #40916c; --accent-deep-rgb: 64, 145, 108; --accent-deep-2: #2d6a4f;
+    --accent-ink: #2d6a4f; --accent-ink-2: #40916c; --accent-ink-3: #2d6a4f; --accent-mid: #4f9d76;
+    --accent-soft-line: #95d5b2; --accent-line: #cde8d6; --accent-line-soft: #dcf0e2;
+    --accent-warm: #e5b23a; --accent-warm-rgb: 229, 178, 58;
+    --accent-warm-2: #f2c94c; --accent-warm-3: #f7d97e; --accent-warm-deep: #c9942b;
+    --accent-warm-soft: #fdf3dd; --accent-warm-line: #eedcb2; --accent-warm-ink: #97671a;
+    --bg: #fffdf5;
+    --glow-1: #e6f6e4; --glow-1-rgb: 230, 246, 228;
+    --glow-2: #fcefd2; --glow-2-rgb: 252, 239, 210;
+    --glow-3: #e7f6ea; --glow-3-rgb: 231, 246, 234;
+    --hero-1: #fffdf7; --hero-2: #f7f0df; --hero-3: #eef8e7;
+    --blob-1-rgb: 146, 205, 150; --blob-2-rgb: 242, 201, 76;
+    --surface-0: #fffdf7; --surface-1: #fffdf5; --surface-2: #fbf6e9; --surface-3: #faf5e7;
+    --tint-1: #f7f1e2; --tint-2: #f3ecd9; --tint-3: #f5efdf;
+    --tint-cool-1: #edf7ef; --tint-cool-2: #e6f4e8; --tint-warm: #fdf4e3;
+    --neutral-bg: #f6f0e2; --done-bg: #fdfbf5;
+    --text-strong: #3f3524; --text-sender: #6a5a40; --text-role: #6f5e44; --text-room: #6f5e43;
+    --text-meta: #8a7a60; --text-date: #a3947a; --text-sys: #9c8d73; --text-time: #b0a288;
+    --text-foot: #b5a790; --text-roomno: #ab9c81; --text-soft-strong: #5c4b34;
+    --text-ui: #6d5c42; --text-ui-2: #53442f;
+    --dot-idle: #d9cdb4; --gray-ink: #8a7d66;
+    --ok-bg: #eff9f1; --ok-bg-2: #e9f7ee; --ok-bg-3: #e7f6ec;
+    --ok-line: #c6ead2; --ok-line-2: #cdeeda; --ok-ink: #2d7a52; --ok-ink-2: #2a744e;
+    --warn-bg: #fdf7e8; --warn-bg-2: #fdf6e3; --warn-bg-3: #fbf1d8;
+    --warn-line: #f0e1b6; --warn-ink: #8f6f1c; --warn-ink-2: #9a7318; --warn-ink-3: #8d6a15;
+    --err-bg: #fdf1ee; --err-line: #f4cfc2; --err-ink: #b4532f;
+    --toast-bg: #3f3524; --toast-ink: #fffdf5;
+    --toast-shadow: 0 10px 30px rgba(90, 66, 35, .28);
+    --backdrop: rgba(60, 46, 26, .40);
+    --modal-shadow: 0 -10px 40px rgba(90, 66, 35, .25);
+    --room-emoji-bg: rgba(255, 253, 245, .92);
+    --glass: rgba(255, 253, 245, .7);
+    --custom-avatar-1: #4fae86; --custom-avatar-2: #8fcf9c;
+    --shadow-rgb: 122, 92, 50; --room-hover-rgb: 82, 150, 110;
+    --shadow: 0 12px 30px rgba(var(--shadow-rgb), .12), 0 2px 0 rgba(176, 125, 79, .10);
+  }
+  /* 포근한 풀잎 패턴 배경 */
+  :root[data-theme="acnh"] body {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%2352b788' stroke-width='1.7' stroke-linecap='round' opacity='.18'%3E%3Cpath d='M12 62c0-7 2-11 4-14M16 62c0-6-2-10-4-13M16 62c2-5 6-7 9-8'/%3E%3Cpath d='M52 34c0-7 2-11 4-14M56 34c0-6-2-10-4-13M56 34c2-5 6-7 9-8'/%3E%3C/g%3E%3Cg fill='%23f2c94c' opacity='.22'%3E%3Ccircle cx='36' cy='14' r='2.2'/%3E%3Ccircle cx='18' cy='28' r='1.7'/%3E%3Ccircle cx='64' cy='60' r='1.7'/%3E%3C/g%3E%3C/svg%3E") repeat,
+      radial-gradient(900px 520px at 8% -5%, var(--glow-1) 0%, rgba(var(--glow-1-rgb), 0) 60%),
+      radial-gradient(820px 540px at 100% 0%, var(--glow-2) 0%, rgba(var(--glow-2-rgb), 0) 62%),
+      radial-gradient(760px 520px at 50% 112%, var(--glow-3) 0%, rgba(var(--glow-3-rgb), 0) 60%),
+      var(--surface-1);
+    background-attachment: fixed;
+  }
+  /* 나무 테두리 */
+  :root[data-theme="acnh"] .card { border-color: #c9a97c; }
+  :root[data-theme="acnh"] .hero { border: 2px solid #b07d4f; }
+  :root[data-theme="acnh"] .metric,
+  :root[data-theme="acnh"] .task-item,
+  :root[data-theme="acnh"] .room,
+  :root[data-theme="acnh"] .ai-chip { border-color: #dfcaa7; }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
@@ -342,6 +406,7 @@
     gap: 10px;
     flex-wrap: wrap;
   }
+  .hero-actions { display: flex; gap: 6px; flex-wrap: wrap; flex: none; align-items: center; }
   .brand { display: flex; gap: 12px; align-items: center; }
   .logo {
     width: 52px;
@@ -357,6 +422,15 @@
     box-shadow: 0 8px 18px rgba(var(--accent-rgb), .35);
   }
   .eyebrow { font-size: 11px; letter-spacing: .22em; font-weight: 800; color: var(--accent-mid); }
+  .logo-mark { line-height: 1; }
+  .logo-leaf { display: none; }
+  /* 🍃 동물의 숲에서는 배지가 나뭇잎 아이콘으로 바뀌어요 */
+  :root[data-theme="acnh"] .logo {
+    background: linear-gradient(150deg, #40916c 0%, #52b788 58%, #95d5b2 100%);
+    box-shadow: 0 0 0 2px #b07d4f, 0 8px 18px rgba(45, 106, 79, .28);
+  }
+  :root[data-theme="acnh"] .logo-mark { display: none; }
+  :root[data-theme="acnh"] .logo-leaf { display: block; }
   .brand h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
   .hero-sub { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
   .hero-status { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
@@ -731,6 +805,7 @@
   .theme-opt[data-theme-value="sky"] .theme-swatch { background: linear-gradient(135deg, #3b82f6, #38bdf8); }
   .theme-opt[data-theme-value="peach"] .theme-swatch { background: linear-gradient(135deg, #f47c5c, #f6a94a); }
   .theme-opt[data-theme-value="dark"] .theme-swatch { background: linear-gradient(135deg, #3a3550, #9d84ff); }
+  .theme-opt[data-theme-value="acnh"] .theme-swatch { background: linear-gradient(135deg, #52b788, #f2c94c); }
 
   @media (min-width: 640px) {
     .modal-backdrop { align-items: center; padding: 20px; }
@@ -766,18 +841,21 @@
   <header class="card hero">
     <div class="hero-top">
       <div class="brand">
-        <div class="logo" aria-hidden="true">성</div>
+        <div class="logo" aria-hidden="true"><span class="logo-mark" id="studioBadge">성</span><svg class="logo-leaf" viewBox="0 0 32 32" width="32" height="32"><path d="M26 4C14 4 6 12 6 21c0 3 1 5 2 7 9 1 18-6 18-24z" fill="#fffdf5"/><path d="M8 28c1-6 5-11 11-15" stroke="#40916c" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
         <div class="brand-text">
-          <div class="eyebrow">SEONGHUI STUDIO</div>
-          <h1>성희 스튜디오</h1>
+          <div class="eyebrow" id="studioEyebrow">SEONGHUI STUDIO</div>
+          <h1 id="studioName">성희 스튜디오</h1>
         </div>
       </div>
-      <button type="button" class="conn-pill local" id="connPill" title="파이어베이스 연동 설정 열기">
-        <span class="dot amber" id="connDot"></span>
-        <span id="connPillText">파이어베이스 연결 대기</span>
-      </button>
+      <div class="hero-actions">
+        <button type="button" class="btn ghost tiny" id="btnEditStudio" aria-label="스튜디오 이름·소개문 바꾸기">✏️ 이름 변경</button>
+        <button type="button" class="conn-pill local" id="connPill" title="파이어베이스 연동 설정 열기">
+          <span class="dot amber" id="connDot"></span>
+          <span id="connPillText">파이어베이스 연결 대기</span>
+        </button>
+      </div>
     </div>
-    <p class="hero-sub">성희 님의 1인 AI 오피스 · 서미(피클) · 뮤즈(Muse)와 함께 일하고 있어요</p>
+    <p class="hero-sub" id="studioIntro">성희 님의 1인 AI 오피스 · 서미(피클) · 뮤즈(Muse)와 함께 일하고 있어요</p>
     <div class="hero-status">
       <span class="work-pill"><span class="dot green pulse"></span>근무 중 · 대표 김성희 + 비서 서미 + 뮤즈</span>
       <span class="date-pill" id="todayLabel"></span>
@@ -790,6 +868,7 @@
         <button type="button" class="theme-opt" data-theme-value="sky" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>스카이</button>
         <button type="button" class="theme-opt" data-theme-value="peach" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>피치</button>
         <button type="button" class="theme-opt" data-theme-value="dark" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>다크</button>
+        <button type="button" class="theme-opt" data-theme-value="acnh" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span>🍃 동물의 숲</button>
       </div>
     </div>
   </header>
@@ -827,7 +906,7 @@
     <div class="panel-head">
       <div class="hash-tile" aria-hidden="true">#</div>
       <div class="head-text">
-        <div class="panel-title">성희 스튜디오</div>
+        <div class="panel-title" id="studioChatTitle">성희 스튜디오</div>
         <div class="panel-sub" id="chatSub">사무실 2명 · 대표 김성희 · 서미 · 뮤즈</div>
       </div>
       <span class="live-chip" id="chatLive">로컬 모드</span>
@@ -1138,7 +1217,7 @@
     </div>
   </section>
 
-  <p class="foot">SEONGHUI STUDIO · 성희의 1인 AI 오피스 · GitHub Pages</p>
+  <p class="foot" id="footNote">SEONGHUI STUDIO · 성희의 1인 AI 오피스 · GitHub Pages</p>
 </main>
 
 <!-- ================= FIREBASE MODAL ================= -->
@@ -1224,6 +1303,42 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="studioModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+    <div class="modal-head">
+      <h3 id="studioModalTitle">✏️ 스튜디오 이름 변경</h3>
+      <button type="button" class="icon-btn" data-close="studioModal" aria-label="닫기">✕</button>
+    </div>
+    <form id="studioForm" autocomplete="off">
+      <div class="field">
+        <label for="inputStudioName">스튜디오 이름</label>
+        <input id="inputStudioName" type="text" maxlength="30" placeholder="예: 성희 스튜디오">
+      </div>
+      <div class="field">
+        <label for="inputStudioEyebrow">영문 부제</label>
+        <input id="inputStudioEyebrow" type="text" maxlength="40" placeholder="예: SEONGHUI STUDIO">
+      </div>
+      <div class="field">
+        <label for="inputStudioIntro">소개문</label>
+        <input id="inputStudioIntro" type="text" maxlength="120" placeholder="한 줄 소개를 적어 주세요">
+      </div>
+      <div class="field">
+        <label for="inputStudioBadge">배지 1글자</label>
+        <input id="inputStudioBadge" type="text" maxlength="2" placeholder="비워두면 이름 첫 글자">
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">저장</button>
+        <button type="button" class="btn plain" data-close="studioModal">취소</button>
+      </div>
+    </form>
+    <p class="modal-note">
+      저장하면 파이어베이스 <code>/studio.json</code>과 이 브라우저에 함께 저장돼요.
+      미니앱(SUMH-OFFICE)도 같은 <code>/studio.json</code>을 읽고 써서, 한쪽에서 바꿔도 두 화면에 같이 반영돼요.
+      배지를 비워 두면 이름 첫 글자를 그대로 써요.
+    </p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1239,6 +1354,14 @@
     { id: 'seomi', name: '서미 (피클)', short: '서', role: '비서 · 노션·채용·쇼핑', status: '일하는 중', cls: 'seomi' },
     { id: 'muse', name: '뮤즈 (Muse)', short: '뮤', role: '협업 파트너 · 콘텐츠', status: '합류 대기', cls: 'muse' }
   ];
+
+  /* 상단 히어로(이름·영문 부제·소개문·배지) 기본값 — Firebase /studio.json이 비어 있을 때 */
+  var DEFAULT_STUDIO = {
+    name: '성희 스튜디오',
+    eyebrow: 'SEONGHUI STUDIO',
+    intro: '성희 님의 1인 AI 오피스 · 서미(피클) · 뮤즈(Muse)와 함께 일하고 있어요',
+    badge: '성'
+  };
 
   function kstTs(kst) { return new Date(kst + '+09:00').getTime(); }
 
@@ -1278,6 +1401,7 @@
   var LS = {
     db: 'seonghui_office_db_url',
     theme: 'site_theme',
+    studio: 'site_studio',
     memoPrefix: 'seonghui_office_memo_',
     taskPrefix: 'seonghui_office_task_',
     aiPrefix: 'seonghui_office_ai_'
@@ -1291,6 +1415,7 @@
     remoteMessages: {},
     remoteTasks: {},
     remoteAis: {},
+    studio: null,
     localMemos: [],
     localDone: {},
     localAis: [],
@@ -1374,9 +1499,9 @@
   /* ============================================================
    * 3-2. 🎨 테마 변경 (localStorage: site_theme)
    * ============================================================ */
-  var SITE_THEMES = ['lavender', 'mint', 'sky', 'peach', 'dark'];
-  var THEME_LABELS = { lavender: '라벤더', mint: '민트', sky: '스카이', peach: '피치', dark: '다크' };
-  var THEME_META_COLORS = { lavender: '#f6f1ff', mint: '#f4fbf8', sky: '#f5f9ff', peach: '#fff8f4', dark: '#0f0e17' };
+  var SITE_THEMES = ['lavender', 'mint', 'sky', 'peach', 'dark', 'acnh'];
+  var THEME_LABELS = { lavender: '라벤더', mint: '민트', sky: '스카이', peach: '피치', dark: '다크', acnh: '동물의 숲' };
+  var THEME_META_COLORS = { lavender: '#f6f1ff', mint: '#f4fbf8', sky: '#f5f9ff', peach: '#fff8f4', dark: '#0f0e17', acnh: '#fffdf5' };
 
   function currentTheme() {
     var t = lsGet(LS.theme) || document.documentElement.getAttribute('data-theme') || 'lavender';
@@ -1394,6 +1519,59 @@
     }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_META_COLORS[name] || THEME_META_COLORS.lavender);
+  }
+
+  /* ============================================================
+   * 3-3. ✏️ 스튜디오 이름·소개문·배지 (localStorage: site_studio + Firebase /studio.json)
+   * ============================================================ */
+  function normalizeStudio(raw) {
+    var s = (raw && typeof raw === 'object') ? raw : {};
+    var name = String(s.name == null ? '' : s.name).trim() || DEFAULT_STUDIO.name;
+    var eyebrow = s.eyebrow == null ? DEFAULT_STUDIO.eyebrow : String(s.eyebrow).trim();
+    var intro = s.intro == null ? DEFAULT_STUDIO.intro : String(s.intro).trim();
+    var badge = String(s.badge == null ? '' : s.badge).trim().slice(0, 1) || name.slice(0, 1) || DEFAULT_STUDIO.badge;
+    return {
+      name: name.slice(0, 30),
+      eyebrow: eyebrow.slice(0, 40),
+      intro: intro.slice(0, 120),
+      badge: badge,
+      updatedAt: Number(s.updatedAt) || 0
+    };
+  }
+
+  function loadStudioLocal() {
+    var raw = lsGet(LS.studio);
+    if (!raw) return normalizeStudio(null);
+    try { return normalizeStudio(JSON.parse(raw)); } catch (e) { return normalizeStudio(null); }
+  }
+
+  function applyStudio() {
+    var s = state.studio || normalizeStudio(null);
+    var badge = document.getElementById('studioBadge');
+    if (badge) badge.textContent = s.badge || s.name.slice(0, 1);
+    var eye = document.getElementById('studioEyebrow');
+    if (eye) eye.textContent = s.eyebrow || '';
+    var name = document.getElementById('studioName');
+    if (name) name.textContent = s.name;
+    var intro = document.getElementById('studioIntro');
+    if (intro) intro.textContent = s.intro || '';
+    var chatTitle = document.getElementById('studioChatTitle');
+    if (chatTitle) chatTitle.textContent = s.name;
+    var foot = document.getElementById('footNote');
+    if (foot) foot.textContent = (s.eyebrow ? s.eyebrow + ' · ' : '') + s.name + '의 1인 AI 오피스 · GitHub Pages';
+    try { document.title = s.name + (s.eyebrow ? ' · ' + s.eyebrow : ''); } catch (e) {}
+  }
+
+  function mergeStudio(remoteRaw) {
+    var remote = normalizeStudio(remoteRaw);
+    var local = state.studio || loadStudioLocal();
+    if (remote.updatedAt && remote.updatedAt >= (local.updatedAt || 0)) {
+      state.studio = remote;
+      lsSet(LS.studio, JSON.stringify(remote));
+    } else if (!state.studio) {
+      state.studio = local;
+    }
+    applyStudio();
   }
 
   /* ============================================================
@@ -1458,11 +1636,13 @@
     return Promise.all([
       dbGet('/messages.json'),
       dbGet('/tasks.json').catch(function () { return undefined; }),
-      dbGet('/ais.json').catch(function () { return undefined; })
+      dbGet('/ais.json').catch(function () { return undefined; }),
+      dbGet('/studio.json').catch(function () { return undefined; })
     ]).then(function (r) {
       state.remoteMessages = asObj(r[0]);
       if (r[1] !== undefined) state.remoteTasks = asObj(r[1]);
       if (r[2] !== undefined) state.remoteAis = asObj(r[2]);
+      if (r[3] !== undefined) mergeStudio(r[3]);
       state.lastSync = Date.now();
       renderAll();
     });
@@ -1745,6 +1925,7 @@
 
   function renderAll() {
     renderConn();
+    applyStudio();
     renderAiCard();
     renderChat();
     renderComposer();
@@ -2126,7 +2307,9 @@
     document.body.style.overflow = '';
   }
   function anyModalOpen() {
-    return !document.getElementById('firebaseModal').hidden || !document.getElementById('inviteModal').hidden;
+    return !document.getElementById('firebaseModal').hidden ||
+      !document.getElementById('inviteModal').hidden ||
+      !document.getElementById('studioModal').hidden;
   }
 
   function fbHost() {
@@ -2198,6 +2381,49 @@
     showToast('파이어베이스 연결을 해제했어요. 이제 로컬 모드로 동작해요.');
   }
 
+  function openStudioModal() {
+    var s = state.studio || loadStudioLocal();
+    document.getElementById('inputStudioName').value = s.name;
+    document.getElementById('inputStudioEyebrow').value = s.eyebrow;
+    document.getElementById('inputStudioIntro').value = s.intro;
+    document.getElementById('inputStudioBadge').value = s.badge;
+    openModal('studioModal');
+    setTimeout(function () { var n = document.getElementById('inputStudioName'); if (n) n.focus(); }, 60);
+  }
+
+  function saveStudio() {
+    var nameEl = document.getElementById('inputStudioName');
+    var name = (nameEl.value || '').trim();
+    if (!name) { nameEl.focus(); return; }
+
+    var studio = normalizeStudio({
+      name: name,
+      eyebrow: document.getElementById('inputStudioEyebrow').value,
+      intro: document.getElementById('inputStudioIntro').value,
+      badge: document.getElementById('inputStudioBadge').value,
+      updatedAt: Date.now()
+    });
+
+    state.studio = studio;
+    lsSet(LS.studio, JSON.stringify(studio));
+    applyStudio();
+    closeModal('studioModal');
+
+    if (!state.dbUrl) {
+      showToast('✏️ 이 브라우저에 저장했어요. 파이어베이스를 연동하면 미니앱과 같이 반영돼요.');
+      return;
+    }
+    if (state.status !== 'connected') {
+      showToast('✏️ 이 브라우저에만 저장했어요. 파이어베이스 연결 상태를 확인해 주세요.');
+      return;
+    }
+    dbPut('/studio.json', studio).then(function () {
+      showToast('✏️ 스튜디오 정보를 저장했어요. 미니앱에도 함께 반영돼요.');
+    }).catch(function () {
+      showToast('파이어베이스에 저장하지 못했어요. 이 브라우저에는 저장해 두었어요.');
+    });
+  }
+
   function openInviteModal() {
     document.getElementById('inviteForm').reset();
     openModal('inviteModal');
@@ -2261,6 +2487,13 @@
         showToast('🎨 ' + (THEME_LABELS[name] || name) + ' 테마로 바꿨어요.');
       });
     }
+    // ✏️ 스튜디오 이름 변경
+    var editStudio = document.getElementById('btnEditStudio');
+    if (editStudio) editStudio.addEventListener('click', openStudioModal);
+    var studioForm = document.getElementById('studioForm');
+    if (studioForm) {
+      studioForm.addEventListener('submit', function (e) { e.preventDefault(); saveStudio(); });
+    }
     // 초대 모달 열기
     document.getElementById('openInvite').addEventListener('click', openInviteModal);
     // 다른 탭/앱에 갔다 돌아오면 최신 상태로 맞춰요.
@@ -2270,7 +2503,7 @@
       }
     });
     // 모달 공통: 닫기 / 바깥 클릭 / Esc
-    ['firebaseModal', 'inviteModal'].forEach(function (id) {
+    ['firebaseModal', 'inviteModal', 'studioModal'].forEach(function (id) {
       var back = document.getElementById(id);
       back.addEventListener('click', function (e) {
         if (e.target === back) closeModal(id);
@@ -2280,7 +2513,8 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && anyModalOpen()) {
-        if (!document.getElementById('inviteModal').hidden) closeModal('inviteModal');
+        if (!document.getElementById('studioModal').hidden) closeModal('studioModal');
+        else if (!document.getElementById('inviteModal').hidden) closeModal('inviteModal');
         else closeModal('firebaseModal');
       }
     });
@@ -2320,7 +2554,9 @@
 
   function init() {
     loadLocal();
+    state.studio = loadStudioLocal();
     applyTheme(currentTheme(), false);
+    applyStudio();
     setDateLabel();
     bindEvents();
 
