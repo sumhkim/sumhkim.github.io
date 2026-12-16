@@ -880,7 +880,7 @@
       <button type="button" class="room muse" data-goto="chat">
         <div class="room-top"><span class="room-no">ROOM 03</span><span class="room-emoji" aria-hidden="true">🎨</span></div>
         <div class="room-name">뮤즈 데스크</div>
-        <div class="room-desc">뮤즈 (Muse) · 합류 대기</div>
+        <div class="room-desc" id="roomMuseDesc">뮤즈 (Muse) · 합류 대기</div>
         <div class="room-foot"><span class="dot pink"></span><span>파이어베이스 연결 시 함께</span></div>
       </button>
       <button type="button" class="room chat" data-goto="chat">
@@ -1607,19 +1607,59 @@
   }
 
   function getAis() {
-    var list = DEFAULT_AIS.slice();
-    var seen = { seomi: true, muse: true };
+    var remoteById = {};
     var r = state.remoteAis || {};
     Object.keys(r).forEach(function (k) {
       var a = r[k];
-      if (a && typeof a === 'object' && a.id && !seen[a.id]) {
-        seen[a.id] = true;
-        list.push(normalizeAi(a));
+      if (!a || typeof a !== 'object') return;
+      var id = String(a.id || k);
+      if (id) remoteById[id] = a;
+    });
+
+    var list = [];
+    var byId = {};
+    function addAi(base, remote) {
+      var merged = {
+        id: String((remote && remote.id) || base.id),
+        name: base.name,
+        short: base.short,
+        role: base.role,
+        status: base.status,
+        cls: base.cls
+      };
+      if (remote) {
+        ['name', 'short', 'role', 'status', 'cls'].forEach(function (f) {
+          var v = remote[f];
+          if (v !== undefined && v !== null && String(v).trim() !== '') merged[f] = String(v);
+        });
       }
+      var ai = normalizeAi(merged);
+      if (byId[ai.id]) return byId[ai.id];
+      byId[ai.id] = ai;
+      list.push(ai);
+      return ai;
+    }
+
+    // 기본 목록(서미·뮤즈)은 /ais.json에 적힌 이름·역할·상태·색으로 덮어써요.
+    DEFAULT_AIS.forEach(function (d) { addAi(d, remoteById[d.id]); });
+    Object.keys(remoteById).forEach(function (id) { addAi({ id: id }, remoteById[id]); });
+    state.localAis.forEach(function (a) { if (a && a.id) addAi(a, null); });
+
+    // 채팅방(/messages.json)에 글을 올린 AI는 /ais.json에 없거나 '합류 대기'여도
+    // 팀 현황(비서 수·일하는 중 카운트·칩 목록·화자 선택)에 '일하는 중'으로 들어가요.
+    var split = splitMessages();
+    split.log.concat(split.live).forEach(function (m) {
+      var id = String((m && m.senderId) || '');
+      if (!id || id === 'owner') return;
+      var name = String((m && m.senderName) || '').trim();
+      var ai = byId[id];
+      if (!ai) ai = addAi({ id: id, name: name || id, short: m.short, cls: m.cls, status: '일하는 중' }, null);
+      if (!ai) return;
+      if (name && (!ai.name || ai.name === '새 AI')) ai.name = name;
+      if (!ai.short && name) ai.short = name.slice(0, 1);
+      ai.status = '일하는 중';
     });
-    state.localAis.forEach(function (a) {
-      if (a && a.id && !seen[a.id]) { seen[a.id] = true; list.push(normalizeAi(a)); }
-    });
+
     return list;
   }
 
@@ -1774,6 +1814,13 @@
 
     var floorMemo = document.getElementById('floorMemoTag');
     if (floorMemo) floorMemo.textContent = '메모 ' + memos + '건';
+
+    // 평면도의 뮤즈 데스크도 실제 상태(채팅에 글을 올렸으면 '일하는 중')를 따라가요.
+    var museRoom = document.getElementById('roomMuseDesc');
+    if (museRoom) {
+      var muse = ais.filter(function (a) { return a.id === 'muse'; })[0];
+      if (muse) museRoom.textContent = muse.name + ' · ' + muse.status;
+    }
 
     var guest = document.getElementById('guestDesk');
     var extra = ais.filter(function (a) { return a.id !== 'seomi' && a.id !== 'muse'; });
