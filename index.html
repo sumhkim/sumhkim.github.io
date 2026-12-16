@@ -1006,6 +1006,7 @@
   var streams = [];
   var refreshTimer = null;
   var reconnectTimer = null;
+  var pollTimer = null;
   var toastTimer = null;
   var chatBooted = false;
   var lastRenderedCount = 0;
@@ -1160,58 +1161,82 @@
     streams = [];
     clearTimeout(refreshTimer); refreshTimer = null;
     clearTimeout(reconnectTimer); reconnectTimer = null;
+    clearInterval(pollTimer); pollTimer = null;
+  }
+
+  function pollSide() {
+    // 대표실 체크(/tasks.json)와 초대한 AI(/ais.json)는 6초마다 가볍게 확인해요.
+    if (!state.dbUrl) return;
+    Promise.all([
+      dbGet('/tasks.json').catch(function () { return undefined; }),
+      dbGet('/ais.json').catch(function () { return undefined; })
+    ]).then(function (r) {
+      var changed = false;
+      if (r[0] !== undefined) {
+        var t = asObj(r[0]);
+        if (JSON.stringify(t) !== JSON.stringify(state.remoteTasks)) { state.remoteTasks = t; changed = true; }
+      }
+      if (r[1] !== undefined) {
+        var a = asObj(r[1]);
+        if (JSON.stringify(a) !== JSON.stringify(state.remoteAis)) { state.remoteAis = a; changed = true; }
+      }
+      if (changed) { state.lastSync = Date.now(); renderAll(); }
+    }).catch(function () {});
   }
 
   function startStreams() {
     for (var i = 0; i < streams.length; i++) { try { streams[i].close(); } catch (e) {} }
     streams = [];
+    clearInterval(pollTimer); pollTimer = null;
     if (!state.dbUrl) return;
 
     if (typeof EventSource === 'undefined') {
-      // 아주 오래된 브라우저: 5초마다 확인
-      (function poll() {
-        reconnectTimer = setTimeout(function () {
-          if (!state.dbUrl) return;
-          refreshFromDb().catch(function () {}).then(poll);
-        }, 5000);
-      })();
+      // 아주 오래된 브라우저: 5초마다 전체를 다시 읽어요.
+      pollTimer = setInterval(function () {
+        if (!state.dbUrl || state.status !== 'connected') return;
+        refreshFromDb().catch(function () {});
+      }, 5000);
       return;
     }
 
-    var paths = ['/messages.json', '/tasks.json', '/ais.json'];
-    paths.forEach(function (path, idx) {
-      var es = new EventSource(state.dbUrl + path);
-      es.onopen = function () {
-        if (state.dbUrl && state.status !== 'connected') {
-          state.status = 'connected'; state.error = '';
+    // 사내 채팅방(/messages.json)은 SSE로 진짜 실시간 수신해요.
+    // 연결을 한 줄로 줄여서 브라우저에 여러 탭을 열어도(호스트당 연결 6개 제한) 끊기지 않게 해요.
+    var es = new EventSource(state.dbUrl + '/messages.json');
+    es.onopen = function () {
+      if (state.dbUrl && state.status !== 'connected') {
+        state.status = 'connected'; state.error = '';
+        renderAll();
+      }
+    };
+    var onPut = function (ev) {
+      try {
+        var payload = JSON.parse(ev.data || 'null');
+        if (!payload || payload.path !== '/' || payload.data === undefined) { scheduleRefresh(); return; }
+        state.remoteMessages = asObj(payload.data);
+        state.lastSync = Date.now();
+        renderAll();
+      } catch (e) { scheduleRefresh(); }
+    };
+    es.addEventListener('put', onPut);
+    es.addEventListener('patch', function () { scheduleRefresh(); });
+    es.onerror = function () {
+      if (es.readyState === 2 && state.dbUrl) {
+        if (state.status === 'connected' || state.status === 'connecting') {
+          state.status = 'error';
+          state.error = '실시간 연결이 끊겼어요. 주소와 Realtime Database 규칙을 확인해 주세요.';
           renderAll();
         }
-      };
-      var onPut = function (ev) {
-        try {
-          var payload = JSON.parse(ev.data || 'null');
-          if (!payload || payload.path !== '/' || payload.data === undefined) { scheduleRefresh(); return; }
-          if (idx === 0) state.remoteMessages = asObj(payload.data);
-          else if (idx === 1) state.remoteTasks = asObj(payload.data);
-          else state.remoteAis = asObj(payload.data);
-          state.lastSync = Date.now();
-          renderAll();
-        } catch (e) { scheduleRefresh(); }
-      };
-      es.addEventListener('put', onPut);
-      es.addEventListener('patch', function () { scheduleRefresh(); });
-      es.onerror = function () {
-        if (es.readyState === 2 && state.dbUrl) {
-          if (state.status === 'connected' || state.status === 'connecting') {
-            state.status = 'error';
-            state.error = '실시간 연결이 끊겼어요. 주소와 Realtime Database 규칙을 확인해 주세요.';
-            renderAll();
-          }
-          scheduleReconnect();
-        }
-      };
-      streams.push(es);
-    });
+        scheduleReconnect();
+      }
+    };
+    streams.push(es);
+
+    // 대표실·AI 목록은 6초마다 확인하고, 화면으로 돌아오면 바로 한 번 더 읽어요.
+    pollTimer = setInterval(function () {
+      if (!state.dbUrl || state.status !== 'connected') return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      pollSide();
+    }, 6000);
   }
 
   function scheduleReconnect() {
@@ -1860,6 +1885,12 @@
     document.getElementById('connPill').addEventListener('click', openFirebaseModal);
     // 초대 모달 열기
     document.getElementById('openInvite').addEventListener('click', openInviteModal);
+    // 다른 탭/앱에 갔다 돌아오면 최신 상태로 맞춰요.
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && state.dbUrl && state.status === 'connected') {
+        refreshFromDb().catch(function () {});
+      }
+    });
     // 모달 공통: 닫기 / 바깥 클릭 / Esc
     ['firebaseModal', 'inviteModal'].forEach(function (id) {
       var back = document.getElementById(id);
