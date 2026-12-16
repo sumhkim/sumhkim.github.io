@@ -1334,8 +1334,8 @@
         <input id="inputStudioIntro" type="text" maxlength="120" placeholder="한 줄 소개를 적어 주세요">
       </div>
       <div class="field">
-        <label for="inputStudioBadge">배지 1글자</label>
-        <input id="inputStudioBadge" type="text" maxlength="2" placeholder="비워두면 이름 첫 글자">
+        <label for="inputStudioBadge">배지 이모지 · 1글자</label>
+        <input id="inputStudioBadge" type="text" maxlength="8" placeholder="예: 🏢 (비워두면 이름 첫 글자)">
       </div>
       <div class="modal-actions">
         <button type="submit" class="btn primary">저장</button>
@@ -1540,7 +1540,8 @@
     var name = String(s.name == null ? '' : s.name).trim() || DEFAULT_STUDIO.name;
     var eyebrow = s.eyebrow == null ? DEFAULT_STUDIO.eyebrow : String(s.eyebrow).trim();
     var intro = s.intro == null ? DEFAULT_STUDIO.intro : String(s.intro).trim();
-    var badge = String(s.badge == null ? '' : s.badge).trim().slice(0, 1) || name.slice(0, 1) || DEFAULT_STUDIO.badge;
+    var rawBadge = String(s.badge == null ? '' : s.badge).trim();
+    var badge = (rawBadge ? Array.from(rawBadge).slice(0, 2).join('') : '') || Array.from(name)[0] || DEFAULT_STUDIO.badge;
     return {
       name: name.slice(0, 30),
       eyebrow: eyebrow.slice(0, 40),
