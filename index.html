@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f1ff">
+<title>성희 스튜디오 · SEONGHUI STUDIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b6cf0'/%3E%3Cstop offset='1' stop-color='%23f490bc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='white' font-family='-apple-system,Apple SD Gothic Neo,sans-serif'%3E%EC%84%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="config.js"></script>
+<style>
+  :root {
+    --ink: #2e2946;
+    --ink-2: #4a4463;
+    --muted: #847ea0;
+    --soft: #a29cbd;
+    --line: #ece7f8;
+    --card: #ffffff;
+    --lav: #7c5ce6;
+    --lav-2: #a78bfa;
+    --pink: #f48fb8;
+    --mint: #2fbf8f;
+    --amber: #e89a2e;
+    --red: #e5607a;
+    --shadow: 0 14px 40px rgba(105, 82, 190, .10), 0 2px 6px rgba(105, 82, 190, .05);
+    --radius: 24px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(900px 520px at 8% -5%, #e9dcff 0%, rgba(233, 220, 255, 0) 60%),
+      radial-gradient(820px 540px at 100% 0%, #ffddec 0%, rgba(255, 221, 236, 0) 62%),
+      radial-gradient(760px 520px at 50% 112%, #e2ecff 0%, rgba(226, 236, 255, 0) 60%),
+      #faf8ff;
+    background-attachment: fixed;
+  }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+
+  .app {
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 18px 14px calc(56px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f5efff 46%, #fff0f7 100%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -64px;
+    top: -76px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 167, 255, .48), rgba(255, 182, 213, .26) 55%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; gap: 12px; align-items: center; }
+  .logo {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #8b6cf0, #b794f6 55%, #f7a8c8);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 22px;
+    box-shadow: 0 8px 18px rgba(139, 108, 240, .35);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; font-weight: 800; color: #8f7ad9; }
+  .brand h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+  .hero-sub { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .hero-status { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .work-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+    box-shadow: 0 3px 10px rgba(105, 82, 190, .06);
+  }
+  .date-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+    padding: 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, .6);
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c3de; display: inline-block; flex: none; }
+  .dot.green { background: var(--mint); }
+  .dot.amber { background: #f0ad3c; }
+  .dot.red { background: var(--red); }
+  .dot.lav { background: #8b6cf0; }
+  .dot.pink { background: var(--pink); }
+  .dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(47, 191, 143, .45); }
+    50% { box-shadow: 0 0 0 5px rgba(47, 191, 143, 0); }
+  }
+  .dot.amber.pulse { animation: pulseAmber 1.4s ease-in-out infinite; }
+  @keyframes pulseAmber {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(240, 173, 60, .4); }
+    50% { box-shadow: 0 0 0 5px rgba(240, 173, 60, 0); }
+  }
+
+  .conn-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700;
+    border: 1px solid transparent; background: #fff; cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .conn-pill:active { transform: scale(.97); }
+  .conn-pill.local { background: #fffaf0; border-color: #f6e3b9; color: #9a7620; }
+  .conn-pill.connecting { background: #fffaf0; border-color: #f6e3b9; color: #9a7620; }
+  .conn-pill.connected { background: #effbf5; border-color: #bfeeda; color: #1e8a65; }
+  .conn-pill.error { background: #fff1f4; border-color: #f9c6d2; color: #c23c5c; }
+
+  /* ---------- AI card ---------- */
+  .ai-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ai-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .ai-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 0; cursor: pointer; border-radius: 999px; padding: 8px 13px;
+    font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s; line-height: 1.3;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: #fff; border: 1px solid #d9cffa; color: #6a4fd6; }
+  .btn.soft { background: linear-gradient(135deg, #fde7f1, #efe6ff); border: 1px solid #f2d5e8; color: #8a4c9c; }
+  .btn.primary { background: linear-gradient(135deg, #8b6cf0, #a98bf7 55%, #f18dbb); color: #fff; box-shadow: 0 6px 16px rgba(139, 108, 240, .32); }
+  .btn.plain { background: #f7f5fc; border: 1px solid #e7e1f7; color: #5d5680; }
+  .btn.danger { background: #fff1f4; border: 1px solid #f9c6d2; color: #c23c5c; }
+  .btn.tiny { padding: 5px 10px; font-size: 11.5px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .metric {
+    background: linear-gradient(160deg, #fbf9ff, #fff5fa);
+    border: 1px solid #f0eafc; border-radius: 16px; padding: 12px 4px; text-align: center;
+  }
+  .metric-num { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .metric-label { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .ai-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #faf8ff; border: 1px solid #eee8fb; border-radius: 999px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .ai-chip .who { font-weight: 800; }
+  .ai-chip .st { color: var(--muted); font-weight: 600; }
+
+  /* ---------- Tabs ---------- */
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; -ms-overflow-style: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: none; font-size: 13px; font-weight: 700; color: #6d6789;
+    background: #fff; border: 1px solid #e7e1f7; border-radius: 999px;
+    padding: 9px 15px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 2px 8px rgba(105, 82, 190, .05);
+    transition: transform .12s ease;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #8b6cf0, #a78bfa 55%, #f490bc);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 6px 16px rgba(139, 108, 240, .30);
+  }
+  .tab-badge { background: #fde3ee; color: #b53f77; border-radius: 999px; font-size: 10.5px; padding: 1px 6px; font-weight: 800; }
+  .tab-btn.active .tab-badge { background: rgba(255, 255, 255, .28); color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .panel-head > .head-text { min-width: 0; flex: 1; }
+  .hash-tile {
+    width: 42px; height: 42px; flex: none; border-radius: 14px;
+    background: linear-gradient(135deg, #8b6cf0, #b08ff8); color: #fff;
+    display: grid; place-items: center; font-size: 20px; font-weight: 800;
+    box-shadow: 0 6px 14px rgba(139, 108, 240, .3);
+  }
+  .head-icon { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 19px; background: #f4efff; }
+  .head-icon.jobs { background: #eaf3ff; }
+  .head-icon.content { background: #f1ecff; }
+  .head-icon.life { background: #fff0f5; }
+  .head-icon.floor { background: #eef3ff; }
+  .panel-title { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+  .panel-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .live-chip { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 5px 9px; background: #f6f3fd; color: var(--muted); border: 1px solid #ece6fa; white-space: nowrap; }
+  .live-chip.on { background: #eefbf5; border-color: #c4efdd; color: #1e8a65; }
+  .live-chip.err { background: #fff1f4; border-color: #f9c6d2; color: #c23c5c; }
+
+  /* ---------- Chat ---------- */
+  .chat-body {
+    max-height: 520px; overflow-y: auto; padding: 6px 2px 4px;
+    display: flex; flex-direction: column; gap: 13px;
+    border-top: 1px dashed #ece7f8; border-bottom: 1px dashed #ece7f8;
+    margin: 0 -2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .date-divider { display: flex; align-items: center; gap: 10px; color: #9c96b8; font-size: 11.5px; font-weight: 600; margin: 8px 0 2px; }
+  .date-divider::before, .date-divider::after { content: ""; flex: 1; height: 1px; background: #ece7f8; }
+  .msg-row { display: flex; gap: 10px; align-items: flex-start; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #8b6cf0, #b794f6);
+    box-shadow: 0 4px 10px rgba(139, 108, 240, .25);
+  }
+  .avatar.muse { background: linear-gradient(135deg, #f48fb8, #f9b7c9); box-shadow: 0 4px 10px rgba(244, 143, 184, .28); }
+  .avatar.owner { background: linear-gradient(135deg, #5b48b8, #7c5ce6); }
+  .avatar.custom { background: linear-gradient(135deg, #4bb8c9, #7fd8c8); }
+  .msg-content { min-width: 0; max-width: calc(100% - 46px); }
+  .msg-sender { font-size: 12px; font-weight: 700; color: #6a638a; }
+  .msg-bubble {
+    margin-top: 4px; background: #faf8ff; border: 1px solid #efe9fc;
+    border-radius: 4px 16px 16px 16px; padding: 11px 14px;
+    font-size: 14px; line-height: 1.6; color: #383255;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .msg-time { margin-top: 4px; font-size: 10.5px; color: #a8a2c0; }
+  .msg-row.is-owner { flex-direction: row-reverse; }
+  .msg-row.is-owner .msg-sender { text-align: right; }
+  .msg-row.is-owner .msg-time { text-align: right; }
+  .msg-row.is-owner .msg-bubble {
+    background: linear-gradient(135deg, #8b6cf0, #9d7ff4 60%, #b48df2);
+    color: #fff; border-color: transparent;
+    border-radius: 16px 4px 16px 16px;
+    box-shadow: 0 6px 16px rgba(139, 108, 240, .22);
+  }
+  .sys-note {
+    align-self: center; text-align: center; font-size: 12px; color: #948eb0;
+    background: #faf8ff; border: 1px dashed #e6dff8; border-radius: 999px;
+    padding: 6px 14px; max-width: 100%; line-height: 1.5;
+  }
+  .empty-note { text-align: center; font-size: 12px; color: var(--soft); padding: 10px 0; }
+
+  .seed-banner {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between;
+    margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+    background: #f4f0ff; border: 1px solid #e2d8fb; font-size: 12px; color: #5a4a9a; line-height: 1.5;
+  }
+
+  .composer { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .speaker-row, .quick-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .sel-pill {
+    font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 7px 13px;
+    border: 1px solid #e7e1f7; background: #fff; color: #5e587c; cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .sel-pill:active { transform: scale(.97); }
+  .sel-pill.active { background: linear-gradient(135deg, #7c5ce6, #a78bfa); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(124, 92, 230, .28); }
+  .quick-chip {
+    font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 5px 10px;
+    border: 1px dashed #d9d0f5; background: #fbf9ff; color: #7b6bb8; cursor: pointer;
+  }
+  .composer-form { display: flex; gap: 8px; align-items: center; }
+  .composer-form input {
+    flex: 1; min-width: 0; font: inherit; font-size: 14px;
+    padding: 12px 15px; border-radius: 999px; border: 1px solid #e2dbf6;
+    background: #fbfaff; color: var(--ink); outline: none;
+  }
+  .composer-form input:focus { border-color: #b79ff5; box-shadow: 0 0 0 3px rgba(167, 139, 250, .18); background: #fff; }
+  .composer-hint { margin: 0; font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+
+  /* ---------- Tasks (대표실) ---------- */
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+  .task-item {
+    display: flex; gap: 12px; padding: 13px 14px; border-radius: 18px;
+    border: 1px solid #efe9fc; background: linear-gradient(160deg, #fdfcff, #faf7ff);
+    transition: opacity .15s ease, background .15s ease;
+  }
+  .task-item.done { opacity: .62; background: #fafafc; }
+  .task-item.done .task-title { text-decoration: line-through; }
+  .task-check {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid #c9b8f7; background: #fff; cursor: pointer;
+    display: grid; place-items: center; margin-top: 1px;
+    color: transparent; font-size: 13px; font-weight: 800; padding: 0; line-height: 1;
+  }
+  .task-check[aria-checked="true"] { background: linear-gradient(135deg, #8b6cf0, #a78bfa); border-color: transparent; color: #fff; }
+  .task-main { min-width: 0; flex: 1; }
+  .task-title { font-size: 14px; font-weight: 800; line-height: 1.45; }
+  .task-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .prompt-chip {
+    margin-top: 8px; font-size: 11.5px; font-weight: 600; text-align: left;
+    border-radius: 10px; border: 1px solid #e7dffb; background: #fff; color: #6a55c0;
+    padding: 6px 10px; cursor: pointer; line-height: 1.45; width: 100%;
+  }
+  .prompt-chip:active { background: #f5f1ff; }
+  .foot-hint { margin: 12px 0 0; font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+
+  /* ---------- Info / jobs ---------- */
+  .section-label { font-size: 12px; font-weight: 800; letter-spacing: .03em; color: #8b7ccb; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .section-label:first-of-type { margin-top: 2px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+  .info-card { border: 1px solid #efe9fc; border-radius: 18px; padding: 14px; background: linear-gradient(160deg, #ffffff, #faf8ff); }
+  .info-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  .info-name { font-weight: 800; font-size: 14.5px; line-height: 1.4; }
+  .info-role { font-size: 12.5px; color: #6e6790; margin-top: 3px; font-weight: 600; line-height: 1.45; }
+  .info-points { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .info-points li { position: relative; padding-left: 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .info-points li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #c3b2f5; }
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .pill.green { background: #e9faf3; color: #178a63; }
+  .pill.lav { background: #f0eaff; color: #6a4fd6; }
+  .pill.amber { background: #fff6e6; color: #b57314; }
+  .pill.pink { background: #fdeaf3; color: #b83d77; }
+  .pill.gray { background: #f3f2f8; color: #7c7894; }
+
+  .job-list { display: flex; flex-direction: column; gap: 9px; }
+  .job-row { display: flex; gap: 10px; padding: 12px 13px; border-radius: 16px; border: 1px solid #efe9fc; background: #fff; }
+  .job-row > div:last-child { min-width: 0; }
+  .job-rank {
+    flex: none; align-self: flex-start; min-width: 52px; height: 26px; border-radius: 999px;
+    display: grid; place-items: center; font-size: 11px; font-weight: 800;
+    background: #f3efff; color: #6a4fd6; padding: 0 8px; white-space: nowrap;
+  }
+  .job-rank.first { background: linear-gradient(135deg, #8b6cf0, #f08fb8); color: #fff; }
+  .job-rank.warn { background: #fff3e2; color: #ad6c12; }
+  .job-company { font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+  .job-sub { font-weight: 600; color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .job-title { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; font-weight: 600; line-height: 1.45; }
+  .job-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .job-tags span { font-size: 10.5px; font-weight: 600; color: #77719a; background: #f7f5fc; border: 1px solid #ede8f9; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+  .job-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .excluded { margin: 10px 0 0; font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+
+  .sched-list { display: flex; flex-direction: column; gap: 8px; }
+  .sched-row { display: flex; gap: 12px; align-items: center; padding: 11px 13px; border-radius: 16px; border: 1px solid #efe9fc; background: #fff; }
+  .sched-date { flex: none; font-weight: 800; font-size: 12px; color: #6a4fd6; background: #f3efff; border-radius: 12px; padding: 7px 9px; min-width: 86px; text-align: center; line-height: 1.45; }
+  .sched-title { font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .sched-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- Floor ---------- */
+  .floor { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .room {
+    text-align: left; cursor: pointer; border-radius: 20px; border: 1px solid #ebe4fa;
+    padding: 13px; display: flex; flex-direction: column; gap: 4px; min-height: 118px;
+    background: linear-gradient(160deg, #fbf9ff, #f6f1ff); color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .room:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(120, 95, 220, .14); border-color: #cdbdf7; }
+  .room:active { transform: scale(.985); }
+  .room-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .room-no { font-size: 9.5px; font-weight: 800; letter-spacing: .14em; color: #a79ed0; }
+  .room-emoji { width: 28px; height: 28px; border-radius: 9px; background: rgba(255, 255, 255, .88); display: grid; place-items: center; font-size: 15px; box-shadow: 0 2px 6px rgba(105, 82, 190, .08); }
+  .room-name { font-weight: 800; font-size: 14.5px; margin-top: 6px; line-height: 1.3; }
+  .room-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .room-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #6f6698; line-height: 1.4; }
+  .room.ceo { grid-column: span 4; background: linear-gradient(150deg, #f1eaff, #fdeaf5); }
+  .room.seomi { grid-column: span 2; background: linear-gradient(150deg, #f3efff, #eef4ff); }
+  .room.muse { grid-column: span 2; background: linear-gradient(150deg, #fff0f6, #fdf1ff); }
+  .room.chat { grid-column: span 4; background: linear-gradient(150deg, #f0f0ff, #f4ecff); }
+  .room.jobs { grid-column: span 2; background: linear-gradient(150deg, #eef6ff, #f2f0ff); }
+  .room.content { grid-column: span 2; background: linear-gradient(150deg, #f3f0ff, #fbf0ff); }
+  .room.life { grid-column: span 2; background: linear-gradient(150deg, #fff3f6, #fff7f0); }
+  .guest-desk {
+    margin-top: 12px; padding: 11px 13px; border-radius: 16px; border: 1px dashed #e0d7f7;
+    background: #fbfaff; font-size: 12px; color: #6f6698;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; line-height: 1.5;
+  }
+  .guest-desk strong { color: #5d4aa8; }
+  .guest-pill { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #eae3f9; border-radius: 999px; padding: 5px 10px; font-weight: 700; color: var(--ink-2); }
+
+  /* ---------- Modals ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(38, 30, 74, .38);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .modal {
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    background: #fff; border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(40, 30, 90, .25);
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .icon-btn {
+    width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid #e9e3f8;
+    background: #faf8ff; color: #6d6789; font-size: 13px; cursor: pointer; display: grid; place-items: center; padding: 0;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .field label { font-size: 12px; font-weight: 700; color: #5d5680; }
+  .field input, .field select {
+    font: inherit; font-size: 14px; padding: 11px 13px; border-radius: 14px;
+    border: 1px solid #e2dbf6; background: #fbfaff; color: var(--ink); outline: none; width: 100%;
+  }
+  .field input:focus, .field select:focus { border-color: #b79ff5; box-shadow: 0 0 0 3px rgba(167, 139, 250, .18); background: #fff; }
+  .field .hint { font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .modal-note { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
+  .modal-note code, .guide code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; background: #f4f1fb; border-radius: 5px; padding: 1px 5px; color: #5a4a9a; word-break: break-all;
+  }
+  .fb-status { display: flex; gap: 10px; align-items: flex-start; padding: 12px 13px; border-radius: 16px; border: 1px solid #ece6fa; background: #faf8ff; margin-bottom: 12px; }
+  .fb-status.ok { background: #effbf5; border-color: #c4efdd; }
+  .fb-status.err { background: #fff1f4; border-color: #f9c6d2; }
+  .fb-status .t { font-size: 13px; font-weight: 800; line-height: 1.4; }
+  .fb-status .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; word-break: break-all; line-height: 1.5; }
+  .err-text { color: #c23c5c; font-size: 12px; font-weight: 600; margin: 6px 0 0; line-height: 1.5; }
+  .guide { margin-top: 14px; border: 1px solid #ece6fa; border-radius: 16px; background: #fbfaff; padding: 10px 13px; }
+  .guide summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: #5d4aa8; }
+  .guide ol { margin: 8px 0 4px; padding-left: 18px; font-size: 12px; color: var(--ink-2); line-height: 1.75; }
+
+  /* ---------- Toast / footer ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: #2f294a; color: #fff; font-size: 12.5px; font-weight: 600;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease; z-index: 80; max-width: 90vw; text-align: center;
+    box-shadow: 0 10px 30px rgba(20, 10, 60, .3); line-height: 1.45;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .foot { text-align: center; font-size: 11px; color: #a9a3c2; padding: 8px 0 0; line-height: 1.6; }
+
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+    .modal { border-radius: 24px; }
+  }
+  @media (max-width: 620px) {
+    .app { padding-top: 14px; gap: 12px; }
+    .card { padding: 15px; border-radius: 22px; }
+    .metrics { gap: 6px; }
+    .metric { padding: 10px 2px; border-radius: 14px; }
+    .metric-num { font-size: 20px; }
+    .metric-label { font-size: 10.5px; }
+    .floor { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .room { min-height: 104px; padding: 12px; border-radius: 18px; }
+    .room.ceo, .room.chat, .room.life { grid-column: span 2; }
+    .room.seomi, .room.muse, .room.jobs, .room.content { grid-column: span 1; }
+    .brand h1 { font-size: 23px; }
+    .logo { width: 46px; height: 46px; font-size: 20px; border-radius: 14px; }
+    .chat-body { max-height: 60vh; }
+    .msg-bubble { font-size: 13.5px; padding: 10px 12px; }
+  }
+  @media (max-width: 360px) {
+    .metric-num { font-size: 18px; }
+    .metric-label { font-size: 10px; }
+    .ai-chip { font-size: 11.5px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- ================= HERO ================= -->
+  <header class="card hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">성</div>
+        <div class="brand-text">
+          <div class="eyebrow">SEONGHUI STUDIO</div>
+          <h1>성희 스튜디오</h1>
+        </div>
+      </div>
+      <button type="button" class="conn-pill local" id="connPill" title="파이어베이스 연동 설정 열기">
+        <span class="dot amber" id="connDot"></span>
+        <span id="connPillText">파이어베이스 연결 대기</span>
+      </button>
+    </div>
+    <p class="hero-sub">성희 님의 1인 AI 오피스 · 서미(피클) · 뮤즈(Muse)와 함께 일하고 있어요</p>
+    <div class="hero-status">
+      <span class="work-pill"><span class="dot green pulse"></span>근무 중 · 대표 김성희 + 비서 서미 + 뮤즈</span>
+      <span class="date-pill" id="todayLabel"></span>
+    </div>
+  </header>
+
+  <!-- ================= AI STATUS ================= -->
+  <section class="card ai-card" aria-labelledby="aiTitle">
+    <div class="ai-head">
+      <h2 id="aiTitle">AI 비서 2명이 사무실에 있어요</h2>
+      <div class="ai-actions">
+        <button type="button" class="btn ghost" id="openFirebase">🔗 파이어베이스 연동</button>
+        <button type="button" class="btn soft" id="openInvite">+ 새 AI 초대</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-num" id="mWorking">1/2</div><div class="metric-label">일하는 중</div></div>
+      <div class="metric"><div class="metric-num" id="mAssigned">5</div><div class="metric-label">오늘 맡긴 일</div></div>
+      <div class="metric"><div class="metric-num" id="mMyTurn">4</div><div class="metric-label">내 차례</div></div>
+      <div class="metric"><div class="metric-num" id="mMemos">4</div><div class="metric-label">협업 메모</div></div>
+    </div>
+    <div class="chips" id="aiChips"></div>
+  </section>
+
+  <!-- ================= TABS ================= -->
+  <nav class="tabs" role="tablist" aria-label="사무실 공간">
+    <button type="button" class="tab-btn" role="tab" data-tab="floor" aria-selected="false">전체 평면도</button>
+    <button type="button" class="tab-btn active" role="tab" data-tab="chat" aria-selected="true">사내 채팅방</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="ceo" aria-selected="false">대표실 <span class="tab-badge" id="ceoBadge">4</span></button>
+    <button type="button" class="tab-btn" role="tab" data-tab="jobs" aria-selected="false">취업·지원팀</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">콘텐츠·시트팀</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="life" aria-selected="false">쇼핑·일정팀</button>
+  </nav>
+
+  <!-- ================= CHAT ================= -->
+  <section class="card panel active" id="tab-chat" role="tabpanel">
+    <div class="panel-head">
+      <div class="hash-tile" aria-hidden="true">#</div>
+      <div class="head-text">
+        <div class="panel-title">성희 스튜디오</div>
+        <div class="panel-sub" id="chatSub">사무실 2명 · 대표 김성희 · 서미 · 뮤즈</div>
+      </div>
+      <span class="live-chip" id="chatLive">로컬 모드</span>
+    </div>
+
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+
+    <div class="seed-banner" id="seedBanner" hidden>
+      <span>오늘의 기록 4건을 파이어베이스에 올려 두면 뮤즈도 이 대화를 볼 수 있어요.</span>
+      <button type="button" class="btn tiny ghost" id="seedBtn">기록 올리기</button>
+    </div>
+
+    <div class="composer">
+      <div class="speaker-row" id="speakerRow" role="group" aria-label="화자 선택"></div>
+      <div class="quick-row" id="quickRow">
+        <button type="button" class="quick-chip" data-quick="오늘 한 일 완료!">오늘 한 일 완료!</button>
+        <button type="button" class="quick-chip" data-quick="인수인계 확인">인수인계 확인</button>
+        <button type="button" class="quick-chip" data-quick="수고했어요 🌸">수고했어요 🌸</button>
+      </div>
+      <form class="composer-form" id="composerForm" autocomplete="off">
+        <input id="chatInput" type="text" maxlength="500" placeholder="대표(나) 이름으로 협업 메모를 남기세요" aria-label="협업 메모 입력">
+        <button type="submit" class="btn primary" id="sendBtn">올리기</button>
+      </form>
+      <p class="composer-hint" id="composerHint">로컬 모드 · 메모는 이 기기에만 저장돼요. 파이어베이스 연동 시 모든 기기와 뮤즈가 실시간으로 봐요.</p>
+    </div>
+  </section>
+
+  <!-- ================= FLOOR ================= -->
+  <section class="card panel" id="tab-floor" role="tabpanel">
+    <div class="panel-head">
+      <div class="head-icon floor" aria-hidden="true">🗺️</div>
+      <div class="head-text">
+        <div class="panel-title">전체 평면도</div>
+        <div class="panel-sub">성희 스튜디오 1층 · 방 7개 · 방을 누르면 그 공간으로 이동해요</div>
+      </div>
+    </div>
+    <div class="floor">
+      <button type="button" class="room ceo" data-goto="ceo">
+        <div class="room-top"><span class="room-no">ROOM 01</span><span class="room-emoji" aria-hidden="true">👑</span></div>
+        <div class="room-name">대표실</div>
+        <div class="room-desc">김성희 · 결정이 필요한 안건</div>
+        <div class="room-foot"><span class="dot red"></span><span id="floorCeoTag">확인 4건</span></div>
+      </button>
+      <button type="button" class="room seomi" data-goto="chat">
+        <div class="room-top"><span class="room-no">ROOM 02</span><span class="room-emoji" aria-hidden="true">📋</span></div>
+        <div class="room-name">비서석</div>
+        <div class="room-desc">서미 (피클) · 일하는 중</div>
+        <div class="room-foot"><span class="dot lav"></span><span>노션·채용·쇼핑</span></div>
+      </button>
+      <button type="button" class="room muse" data-goto="chat">
+        <div class="room-top"><span class="room-no">ROOM 03</span><span class="room-emoji" aria-hidden="true">🎨</span></div>
+        <div class="room-name">뮤즈 데스크</div>
+        <div class="room-desc">뮤즈 (Muse) · 합류 대기</div>
+        <div class="room-foot"><span class="dot pink"></span><span>파이어베이스 연결 시 함께</span></div>
+      </button>
+      <button type="button" class="room chat" data-goto="chat">
+        <div class="room-top"><span class="room-no">ROOM 04</span><span class="room-emoji" aria-hidden="true">💬</span></div>
+        <div class="room-name">사내 채팅방</div>
+        <div class="room-desc">라운지 · 협업 메모 · 실시간 공용 공책</div>
+        <div class="room-foot"><span class="dot green"></span><span id="floorMemoTag">메모 4건</span></div>
+      </button>
+      <button type="button" class="room jobs" data-goto="jobs">
+        <div class="room-top"><span class="room-no">ROOM 05</span><span class="room-emoji" aria-hidden="true">💼</span></div>
+        <div class="room-name">취업·지원팀</div>
+        <div class="room-desc">지원 현황 · 새 공고</div>
+        <div class="room-foot"><span class="dot lav"></span><span>지원 3건 · 공고 8곳</span></div>
+      </button>
+      <button type="button" class="room content" data-goto="content">
+        <div class="room-top"><span class="room-no">ROOM 06</span><span class="room-emoji" aria-hidden="true">📝</span></div>
+        <div class="room-name">콘텐츠·시트팀</div>
+        <div class="room-desc">노션 문서 작업</div>
+        <div class="room-foot"><span class="dot lav"></span><span>완료 3건 · 대기 1건</span></div>
+      </button>
+      <button type="button" class="room life" data-goto="life">
+        <div class="room-top"><span class="room-no">ROOM 07</span><span class="room-emoji" aria-hidden="true">🛍️</span></div>
+        <div class="room-name">쇼핑·일정팀</div>
+        <div class="room-desc">위시리스트 · 라이브 알림</div>
+        <div class="room-foot"><span class="dot pink"></span><span>알림 1건 · 위시 2건</span></div>
+      </button>
+    </div>
+    <div class="guest-desk" id="guestDesk" hidden></div>
+  </section>
+
+  <!-- ================= CEO ================= -->
+  <section class="card panel" id="tab-ceo" role="tabpanel">
+    <div class="panel-head">
+      <div class="head-icon" aria-hidden="true">👑</div>
+      <div class="head-text">
+        <div class="panel-title">대표실</div>
+        <div class="panel-sub" id="ceoSub">김성희 님 결정 대기 4건 · 체크하면 완료 처리돼요</div>
+      </div>
+      <span class="live-chip" id="ceoModeChip">이 기기에 저장</span>
+    </div>
+    <div class="task-list" id="ceoList"></div>
+    <p class="foot-hint">“이렇게 말해 보세요”를 누르면 문장이 복사돼요. 체크한 항목은 파이어베이스 연동 시 모든 기기에 함께 반영돼요.</p>
+  </section>
+
+  <!-- ================= JOBS ================= -->
+  <section class="card panel" id="tab-jobs" role="tabpanel">
+    <div class="panel-head">
+      <div class="head-icon jobs" aria-hidden="true">💼</div>
+      <div class="head-text">
+        <div class="panel-title">취업·지원팀</div>
+        <div class="panel-sub">2026년 12월 16일 · 지원 현황과 새 공고 · 잡플래닛 2.5 이하 기업 제외</div>
+      </div>
+    </div>
+
+    <h3 class="section-label">진행 중</h3>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">(주)신지모루</span><span class="pill green">지원 접수 완료</span></div>
+        <div class="info-role">온라인쇼핑몰 AMD · 사람인 공고</div>
+        <ul class="info-points">
+          <li>오늘 13:29 사람인 입사지원 완료 메일 확인</li>
+          <li>노션 지원 현황에 '제출 완료' 반영은 대표 확인 대기 중</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">카카오</span><span class="pill lav">제출 완료</span></div>
+        <div class="info-role">선물하기 멀티IP CM_어시스턴트</div>
+        <ul class="info-points">
+          <li>오늘 00:04 서류전형 시작 안내 메일 수신</li>
+          <li>자기소개서 4문항 노션 새 페이지 저장 완료</li>
+          <li>공고는 마감돼 내려간 것 확인</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">젠틀몬스터</span><span class="pill amber">오늘 마감</span></div>
+        <div class="info-role">스토어 브랜딩</div>
+        <ul class="info-points">
+          <li>지원 마감일이 오늘(12/16)</li>
+          <li>지원 여부 결정 대기 중</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="section-label">저녁 7시 새 공고 4곳</h3>
+    <div class="job-list">
+      <article class="job-row">
+        <div class="job-rank first">1순위</div>
+        <div>
+          <div class="job-company">(주)피츠 <span class="job-sub">블랑네이처</span></div>
+          <div class="job-title">블랑네이처 AI 콘텐츠마케터</div>
+          <div class="job-tags"><span>신입·경력</span><span>정규직/인턴</span><span>서울 강남</span><span>~2027-02-14</span><span>잡플래닛 3.4</span></div>
+          <div class="job-note">AI 이미지·영상 툴 결과물 포트폴리오 필수 · 월세 지원금·유연근무·전직원 AI 툴 지원</div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank">2순위</div>
+        <div>
+          <div class="job-company">(주)스타일디택트</div>
+          <div class="job-title">라이프스타일 브랜드 커머스 MD</div>
+          <div class="job-tags"><span>경력무관</span><span>서울 성동</span><span>~2027-01-15</span><span>잡플래닛 2.6</span></div>
+          <div class="job-note">포트폴리오 없이 사람인 온라인 이력서만으로 지원 가능</div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank">3순위</div>
+        <div>
+          <div class="job-company">(주)와이어트 <span class="job-sub">닥터포헤어·어노브</span></div>
+          <div class="job-title">UGC 크리에이터</div>
+          <div class="job-tags"><span>경력 3년 이하</span><span>서울 강남</span><span>~2027-01-14</span><span>잡플래닛 2.6</span></div>
+          <div class="job-note">홈페이지 지원(이력서·자소서·포트폴리오 필수) · 영어 콘텐츠 기획·제작 가능 및 본인 출연 전제</div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank warn">확인 필요</div>
+        <div>
+          <div class="job-company">(주)에이션패션 <span class="job-sub">폴햄 등</span></div>
+          <div class="job-title">경력직 채용 (영업·상품기획·VMD·전략기획)</div>
+          <div class="job-tags"><span>경력무관 표기</span><span>서울 강동</span><span>~2026-12-27</span><span>잡플래닛 2.7</span></div>
+          <div class="job-note">사람인은 '경력무관', 잡플래닛 동일 회사 공고는 '5년 이상' → 원문 이미지 확인 필요</div>
+        </div>
+      </article>
+    </div>
+    <p class="excluded">제외된 기업: 진도(잡플래닛 1.7) · 유디임팩트(2.3) — 잡플래닛 2.5 이하 기준</p>
+
+    <h3 class="section-label">오전 10시 새 공고 4곳</h3>
+    <div class="job-list">
+      <article class="job-row">
+        <div class="job-rank first">추천</div>
+        <div>
+          <div class="job-company">(주)카네이테이 <span class="job-sub">SE FOR SEG 세포세이</span></div>
+          <div class="job-title">여성복 브랜드 콘텐츠 마케터</div>
+          <div class="job-tags"><span>신입·경력 1~2년</span><span>서울 성동</span><span>~2027-01-13</span><span>잡플래닛 3.7</span></div>
+          <div class="job-note">인스타 콘텐츠·인플루언서 협찬·자사몰/무신사/29CM 배너·썸네일·룩북 보정 · 사람인 이력서만 제출</div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank">2</div>
+        <div>
+          <div class="job-company">(주)엠에스에이치엔 <span class="job-sub">닷츠</span></div>
+          <div class="job-title">뷰티 브랜드[닷츠] 마케터</div>
+          <div class="job-tags"><span>경력무관</span><span>~2027-01-13</span><span>잡플래닛 미등록</span></div>
+          <div class="job-note">공고 상단(마포구)과 본문(용산역) 근무지가 달라 지원 전 확인 필요 · 연간 퇴사율 78.6%</div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank">3</div>
+        <div>
+          <div class="job-company">(주)더앤비 <span class="job-sub">에끌무아</span></div>
+          <div class="job-title">[에끌무아] 뷰티 브랜드 콘텐츠 마케터</div>
+          <div class="job-tags"><span>경력무관</span><span>서울 강남</span><span>~2027-01-14</span><span>잡플래닛 미등록</span></div>
+        </div>
+      </article>
+      <article class="job-row">
+        <div class="job-rank">4</div>
+        <div>
+          <div class="job-company">(주)프라이노크</div>
+          <div class="job-title">(THE NOCKIN) 브랜드 디렉팅</div>
+          <div class="job-tags"><span>경력무관</span><span>서울 성동</span><span>~2027-01-12</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="card panel" id="tab-content" role="tabpanel">
+    <div class="panel-head">
+      <div class="head-icon content" aria-hidden="true">📝</div>
+      <div class="head-text">
+        <div class="panel-title">콘텐츠·시트팀</div>
+        <div class="panel-sub">오늘(12/16) 노션 문서 작업 · 완료 3건 · 대표 결정 대기 1건</div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">노션 · 경력기술서 (공통)</span><span class="pill green">완료</span></div>
+        <div class="info-role">호전실업·PAL 프로젝트를 사진 형식으로 통일</div>
+        <ul class="info-points">
+          <li>중간 4줄(연계/소속회사 · 수행 기간 · 사용 툴 · 업무 성과)을 회색 글자로 적용</li>
+          <li>문단 간격과 줄바꿈도 보내 주신 사진과 똑같이 정리</li>
+          <li>나머지 5개 경력 항목은 그대로 유지</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">노션 · 카카오 자기소개서</span><span class="pill green">완료</span></div>
+        <div class="info-role">선물하기 멀티IP CM_어시스턴트 · 4문항 전문</div>
+        <ul class="info-points">
+          <li>'1 온라인 MD·AMD' 아래에 새 페이지로 저장</li>
+          <li>카카오 지원서에 넣은 문답 그대로 옮김</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">노션 · 경력기술서 라벨 정리</span><span class="pill green">완료</span></div>
+        <div class="info-role">문제 / 성과 라벨 4개 제거</div>
+        <ul class="info-points">
+          <li>문장 내용은 그대로 두고 라벨만 깔끔하게 정리</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">노션 · 사람인 경력기술서 (붙여넣기용)</span><span class="pill amber">대표 결정 대기</span></div>
+        <div class="info-role">사진 형식과 똑같이 맞출지 결정 필요</div>
+        <ul class="info-points">
+          <li>지금은 경력기술서(공통)만 사진 형식으로 반영된 상태</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= LIFE ================= -->
+  <section class="card panel" id="tab-life" role="tabpanel">
+    <div class="panel-head">
+      <div class="head-icon life" aria-hidden="true">🛍️</div>
+      <div class="head-text">
+        <div class="panel-title">쇼핑·일정팀</div>
+        <div class="panel-sub">위시리스트와 다가오는 알림 · 대표 김성희</div>
+      </div>
+    </div>
+
+    <h3 class="section-label">쇼핑</h3>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">코닥 미니 2 레트로 포토프린터</span><span class="pill pink">위시리스트 1순위</span></div>
+        <div class="info-role">P210R · 카트리지 8매 포함</div>
+        <ul class="info-points">
+          <li>현재 140,000원 (정가 169,000원 · 무료배송)</li>
+          <li>12월 21일 오후 2시 라이브 특가 예고 — 확인 알림 예약됨</li>
+          <li>단품 최저 139,000원(컴퓨존·오늘의집·G마켓), 카트리지 38매 번들 149,000원(공식 150,000원)</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-top"><span class="info-name">더오유 울 오버사이즈 롱코트</span><span class="pill lav">공홈 단독</span></div>
+        <div class="info-role">11차 1:1 프리오더 · 348,000원</div>
+        <ul class="info-points">
+          <li>공홈에서만 판매 · 29CM 브랜드관에는 미입점</li>
+          <li>프리오더 주문 후 취소·컬러 교환·환불 불가</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="section-label">다가오는 알림</h3>
+    <div class="sched-list">
+      <div class="sched-row">
+        <div class="sched-date">12월 21일<br>오후 2:00</div>
+        <div>
+          <div class="sched-title">코닥 공식 스토어 라이브 특가 확인</div>
+          <div class="sched-sub">코닥 미니 2 포토프린터 · 알림 예약 완료</div>
+        </div>
+      </div>
+      <div class="sched-row">
+        <div class="sched-date">12월 16일<br>오늘</div>
+        <div>
+          <div class="sched-title">젠틀몬스터 스토어 브랜딩 지원 마감</div>
+          <div class="sched-sub">지원 여부는 대표실에서 결정 대기 중</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">SEONGHUI STUDIO · 성희의 1인 AI 오피스 · GitHub Pages</p>
+</main>
+
+<!-- ================= FIREBASE MODAL ================= -->
+<div class="modal-backdrop" id="firebaseModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+    <div class="modal-head">
+      <h3 id="fbModalTitle">🔗 파이어베이스 연동</h3>
+      <button type="button" class="icon-btn" data-close="firebaseModal" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="fb-status" id="fbStatusBox"></div>
+
+    <div class="field">
+      <label for="fbUrlInput">Realtime Database 주소</label>
+      <input id="fbUrlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://seonghui-office-default-rtdb.firebaseio.com">
+      <div class="hint">Firebase 콘솔 → 빌드 → Realtime Database 화면 맨 위의 주소를 붙여넣어 주세요.</div>
+      <div class="err-text" id="fbError"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn primary" id="fbSaveBtn">저장하고 연결</button>
+      <button type="button" class="btn plain" id="fbRetryBtn" hidden>다시 연결</button>
+      <button type="button" class="btn danger" id="fbClearBtn" hidden>연결 해제</button>
+    </div>
+
+    <details class="guide">
+      <summary>파이어베이스 주소는 어디서 복사해요?</summary>
+      <ol>
+        <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> 접속 → 구글 계정 로그인</li>
+        <li>프로젝트 만들기 → 이름 입력(예: seonghui-office) → 계속</li>
+        <li>왼쪽 메뉴 <strong>빌드 → Realtime Database → 데이터베이스 만들기</strong></li>
+        <li>위치 선택 → <strong>테스트 모드에서 시작</strong></li>
+        <li>화면 맨 위의 <code>https://…-default-rtdb.firebaseio.com</code> 주소를 복사 → 위 칸에 붙여넣기</li>
+      </ol>
+    </details>
+
+    <p class="modal-note">
+      실시간으로 주고받는 곳: <code>/messages.json</code> (사내 채팅방) · <code>/tasks.json</code> (대표실 체크) · <code>/ais.json</code> (초대한 AI).
+      뮤즈(Muse)나 다른 AI도 같은 주소의 이 경로에 글을 쓰면 이 화면에 바로 나타나요.
+    </p>
+    <p class="modal-note">
+      주소는 이 브라우저(localStorage)에 저장돼요. 모든 기기에 똑같이 적용하려면 주소 뒤에 <code>?db=주소</code>를 붙여 열거나 <code>config.js</code>의 FIREBASE_DB_URL을 채워 주세요.
+      테스트 모드는 Firebase 규칙 만료일(보통 30일)이 지나면 닫힐 수 있어요.
+    </p>
+  </div>
+</div>
+
+<!-- ================= INVITE MODAL ================= -->
+<div class="modal-backdrop" id="inviteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-head">
+      <h3 id="inviteModalTitle">+ 새 AI 초대</h3>
+      <button type="button" class="icon-btn" data-close="inviteModal" aria-label="닫기">✕</button>
+    </div>
+    <form id="inviteForm" autocomplete="off">
+      <div class="field">
+        <label for="inviteName">이름</label>
+        <input id="inviteName" type="text" maxlength="24" placeholder="예: 클로드 (Claude)" required>
+      </div>
+      <div class="field">
+        <label for="inviteRole">역할 · 소개</label>
+        <input id="inviteRole" type="text" maxlength="40" placeholder="예: 콘텐츠 파트너 · 카피라이팅">
+      </div>
+      <div class="field">
+        <label for="inviteStatus">지금 상태</label>
+        <select id="inviteStatus">
+          <option value="일하는 중">일하는 중</option>
+          <option value="대기 중" selected>대기 중</option>
+          <option value="합류 대기">합류 대기</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">사무실에 초대하기</button>
+        <button type="button" class="btn plain" data-close="inviteModal">취소</button>
+      </div>
+    </form>
+    <p class="modal-note">
+      초대한 AI는 비서 현황과 채팅방 화자 목록에 자리가 생겨요. 실제 AI 계정과 자동으로 연결되는 것은 아니고,
+      파이어베이스에 연동하면 같은 주소(<code>/messages.json</code>)를 읽고 쓰는 AI가 이 사무실의 대화에 함께할 수 있어요.
+      초대한 AI는 이 브라우저에 저장되고, 연동 중이면 <code>/ais.json</code>에도 함께 저장돼요.
+    </p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * 1. 오늘의 사무실 기본 데이터 (2026-12-16)
+   * ============================================================ */
+  var TODAY_WORK_COUNT = 5;
+
+  var DEFAULT_AIS = [
+    { id: 'seomi', name: '서미 (피클)', short: '서', role: '비서 · 노션·채용·쇼핑', status: '일하는 중', cls: 'seomi' },
+    { id: 'muse', name: '뮤즈 (Muse)', short: '뮤', role: '협업 파트너 · 콘텐츠', status: '합류 대기', cls: 'muse' }
+  ];
+
+  function kstTs(kst) { return new Date(kst + '+09:00').getTime(); }
+
+  var DEFAULT_MESSAGES = [
+    {
+      id: 'd1', senderId: 'seomi', senderName: '서미 (피클)', short: '서', cls: 'seomi',
+      text: '오늘 작업: 노션 경력기술서(공통)의 호전실업·PAL 부분을 보내 주신 사진 형식으로 맞추고, 카카오 멀티IP CM 자기소개서는 4문항 전문을 새 페이지로 저장했어요.',
+      ts: kstTs('2026-12-16T13:19:00'), time: '오후 1:19'
+    },
+    {
+      id: 'd2', senderId: 'seomi', senderName: '서미 (피클)', short: '서', cls: 'seomi',
+      text: '13:29 사람인 (주)신지모루 입사지원 완료 메일 확인했어요. 카카오 멀티IP CM 공고는 마감돼 내려간 것도 확인 — 어젯밤 제출해 둔 게 맞았어요!',
+      ts: kstTs('2026-12-16T15:51:00'), time: '오후 3:51'
+    },
+    {
+      id: 'd3', senderId: 'seomi', senderName: '서미 (피클)', short: '서', cls: 'seomi',
+      text: '코닥 미니2 레트로 포토프린터를 위시리스트 맨 위에 넣고, 12월 21일 오후 2시 라이브 특가 알림을 맞춰 뒀어요. 현재 140,000원(정가 169,000원·무료배송)이에요.',
+      ts: kstTs('2026-12-16T16:48:00'), time: '오후 4:48'
+    },
+    {
+      id: 'd4', senderId: 'seomi', senderName: '서미 (피클)', short: '서', cls: 'seomi',
+      text: '저녁 7시 새 채용 공고 4곳 전달 완료! 1순위 피츠(블랑네이처) · 스타일디택트 · 와이어트 · 에이션패션. 잡플래닛 2.5 이하(진도·유디임팩트)는 빼고 정리했어요.',
+      ts: kstTs('2026-12-16T19:01:00'), time: '오후 7:01'
+    }
+  ];
+
+  var DEFAULT_TASKS = [
+    { id: 'c1', title: '사람인 경력기술서(붙여넣기용)도 사진 형식으로 맞출지 결정', meta: '경력기술서(공통)만 먼저 사진 형식으로 수정해 둔 상태예요.', prompt: '사람인 경력기술서(붙여넣기용)도 경력기술서(공통)이랑 똑같이 맞춰 줘' },
+    { id: 'c2', title: '노션 지원 현황에 (주)신지모루 제출 완료 반영', meta: '오늘 13:29 사람인 입사지원 접수가 확인됐어요.', prompt: '노션 지원 현황에 신지모루도 제출 완료로 바꿔 줘' },
+    { id: 'c3', title: 'Anthropic $22.00 결제 확인', meta: '어제(12/15) 20:46 영수증 메일이 도착했어요. 본인 결제가 맞는지 확인이 필요해요.', prompt: '어제 Anthropic 22달러 결제는 내가 한 거 맞아' },
+    { id: 'c4', title: '오늘(12/16) 마감 젠틀몬스터 지원 여부', meta: '젠틀몬스터 스토어 브랜딩 지원 마감일이 오늘까지예요.', prompt: '젠틀몬스터 공고 링크랑 지원 여부 같이 봐 줘' }
+  ];
+
+  /* ============================================================
+   * 2. 상태 & 저장소
+   * ============================================================ */
+  var LS = {
+    db: 'seonghui_office_db_url',
+    memoPrefix: 'seonghui_office_memo_',
+    taskPrefix: 'seonghui_office_task_',
+    aiPrefix: 'seonghui_office_ai_'
+  };
+
+  var state = {
+    tab: 'chat',
+    dbUrl: '',
+    status: 'local',          // local | connecting | connected | error
+    error: '',
+    remoteMessages: {},
+    remoteTasks: {},
+    remoteAis: {},
+    localMemos: [],
+    localDone: {},
+    localAis: [],
+    lastSync: null,
+    speaker: 'owner'
+  };
+
+  var streams = [];
+  var refreshTimer = null;
+  var reconnectTimer = null;
+  var toastTimer = null;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function loadLocal() {
+    state.localMemos = [];
+    state.localDone = {};
+    state.localAis = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (k.indexOf(LS.memoPrefix) === 0) {
+          try {
+            var m = JSON.parse(localStorage.getItem(k));
+            if (m && m.text) state.localMemos.push(m);
+          } catch (e) {}
+        } else if (k.indexOf(LS.taskPrefix) === 0) {
+          if (localStorage.getItem(k) === '1') state.localDone[k.slice(LS.taskPrefix.length)] = true;
+        } else if (k.indexOf(LS.aiPrefix) === 0) {
+          try {
+            var a = JSON.parse(localStorage.getItem(k));
+            if (a && a.id) state.localAis.push(a);
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    state.localMemos.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  }
+
+  /* ============================================================
+   * 3. 유틸
+   * ============================================================ */
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function asObj(v) { return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  function shortName(name) { return String(name || '').replace(/\s*\(.*\)\s*$/, '').trim() || String(name || ''); }
+
+  var timeFmt = null;
+  try {
+    timeFmt = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: '2-digit', hour12: true });
+  } catch (e) { timeFmt = null; }
+
+  function formatTime(ms) {
+    var d = new Date(Number(ms) || Date.now());
+    if (timeFmt) { try { return timeFmt.format(d); } catch (e) {} }
+    var h = d.getHours();
+    var m = String(d.getMinutes()).padStart(2, '0');
+    var ampm = h >= 12 ? '오후' : '오전';
+    h = h % 12; if (h === 0) h = 12;
+    return ampm + ' ' + h + ':' + m;
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ============================================================
+   * 4. Firebase URL 정규화 & 연결
+   * ============================================================ */
+  function normalizeDbUrl(raw) {
+    if (!raw) return '';
+    var u = String(raw).trim().replace(/^["'\s]+|["'\s]+$/g, '');
+    if (!u) return '';
+    if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7);
+    if (!/^https:\/\//i.test(u)) return '';
+    u = u.replace(/\/+$/, '').replace(/\.json$/i, '');
+    if (!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)(\/.*)?$/i.test(u)) return '';
+    return u;
+  }
+
+  function resolveDbUrl() {
+    var fromParam = '';
+    try {
+      var p = new URLSearchParams(location.search).get('db');
+      if (p) fromParam = normalizeDbUrl(p);
+    } catch (e) {}
+    if (fromParam) { lsSet(LS.db, fromParam); return fromParam; }
+    var fromConfig = normalizeDbUrl(window.FIREBASE_DB_URL || '');
+    if (fromConfig) return fromConfig;
+    return normalizeDbUrl(lsGet(LS.db) || '');
+  }
+
+  function dbGet(path) {
+    return fetch(state.dbUrl + path, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { var err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+      return res.text();
+    }).then(function (txt) {
+      if (!txt) return null;
+      try { return JSON.parse(txt); } catch (e) { throw new Error('응답을 해석하지 못했어요'); }
+    });
+  }
+  function dbSend(method, path, body) {
+    return fetch(state.dbUrl + path, {
+      method: method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) { var err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+      return res.text().then(function (t) { try { return t ? JSON.parse(t) : null; } catch (e) { return null; } });
+    });
+  }
+  function dbPost(path, body) { return dbSend('POST', path, body); }
+  function dbPut(path, body) { return dbSend('PUT', path, body); }
+  function dbPatch(path, body) { return dbSend('PATCH', path, body); }
+
+  function describeDbError(err) {
+    var s = err && err.status;
+    if (s === 401 || s === 403) return '권한이 막혀 있어요. Firebase 콘솔 → Realtime Database → 규칙이 테스트 모드(read·write 허용)인지 확인해 주세요.';
+    if (s === 404) return 'DB를 찾을 수 없어요. 주소를 다시 확인해 주세요.';
+    if (s) return '연결하지 못했어요 (HTTP ' + s + '). 주소를 확인해 주세요.';
+    return '연결하지 못했어요. 인터넷 연결과 DB 주소를 확인해 주세요.';
+  }
+
+  function refreshFromDb() {
+    if (!state.dbUrl) return Promise.resolve();
+    return Promise.all([
+      dbGet('/messages.json'),
+      dbGet('/tasks.json').catch(function () { return undefined; }),
+      dbGet('/ais.json').catch(function () { return undefined; })
+    ]).then(function (r) {
+      state.remoteMessages = asObj(r[0]);
+      if (r[1] !== undefined) state.remoteTasks = asObj(r[1]);
+      if (r[2] !== undefined) state.remoteAis = asObj(r[2]);
+      state.lastSync = Date.now();
+      renderAll();
+    });
+  }
+
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(function () {
+      refreshTimer = null;
+      refreshFromDb().catch(function () {});
+    }, 150);
+  }
+
+  function teardown() {
+    for (var i = 0; i < streams.length; i++) { try { streams[i].close(); } catch (e) {} }
+    streams = [];
+    clearTimeout(refreshTimer); refreshTimer = null;
+    clearTimeout(reconnectTimer); reconnectTimer = null;
+  }
+
+  function startStreams() {
+    for (var i = 0; i < streams.length; i++) { try { streams[i].close(); } catch (e) {} }
+    streams = [];
+    if (!state.dbUrl) return;
+
+    if (typeof EventSource === 'undefined') {
+      // 아주 오래된 브라우저: 5초마다 확인
+      (function poll() {
+        reconnectTimer = setTimeout(function () {
+          if (!state.dbUrl) return;
+          refreshFromDb().catch(function () {}).then(poll);
+        }, 5000);
+      })();
+      return;
+    }
+
+    var paths = ['/messages.json', '/tasks.json', '/ais.json'];
+    paths.forEach(function (path, idx) {
+      var es = new EventSource(state.dbUrl + path);
+      es.onopen = function () {
+        if (state.dbUrl && state.status !== 'connected') {
+          state.status = 'connected'; state.error = '';
+          renderAll();
+        }
+      };
+      var onPut = function (ev) {
+        try {
+          var payload = JSON.parse(ev.data || 'null');
+          if (!payload || payload.path !== '/' || payload.data === undefined) { scheduleRefresh(); return; }
+          if (idx === 0) state.remoteMessages = asObj(payload.data);
+          else if (idx === 1) state.remoteTasks = asObj(payload.data);
+          else state.remoteAis = asObj(payload.data);
+          state.lastSync = Date.now();
+          renderAll();
+        } catch (e) { scheduleRefresh(); }
+      };
+      es.addEventListener('put', onPut);
+      es.addEventListener('patch', function () { scheduleRefresh(); });
+      es.onerror = function () {
+        if (es.readyState === 2 && state.dbUrl) {
+          if (state.status === 'connected' || state.status === 'connecting') {
+            state.status = 'error';
+            state.error = '실시간 연결이 끊겼어요. 주소와 Realtime Database 규칙을 확인해 주세요.';
+            renderAll();
+          }
+          scheduleReconnect();
+        }
+      };
+      streams.push(es);
+    });
+  }
+
+  function scheduleReconnect() {
+    if (reconnectTimer || !state.dbUrl) return;
+    reconnectTimer = setTimeout(function () {
+      reconnectTimer = null;
+      if (state.dbUrl) connectFirebase(state.dbUrl);
+    }, 6000);
+  }
+
+  function connectFirebase(url) {
+    teardown();
+    state.dbUrl = url || '';
+    state.remoteMessages = {}; state.remoteTasks = {}; state.remoteAis = {};
+    state.lastSync = null; state.error = '';
+    if (!state.dbUrl) {
+      state.status = 'local';
+      renderAll();
+      return Promise.resolve();
+    }
+    state.status = 'connecting';
+    renderAll();
+    return refreshFromDb().then(function () {
+      if (!state.dbUrl) return;
+      state.status = 'connected';
+      renderAll();
+      startStreams();
+    }).catch(function (err) {
+      state.status = 'error';
+      state.error = describeDbError(err);
+      renderAll();
+    });
+  }
+
+  /* ============================================================
+   * 5. 데이터 읽기
+   * ============================================================ */
+  function normalizeAi(a) {
+    var name = String(a.name || '새 AI');
+    return {
+      id: String(a.id || ('ai-' + Math.random().toString(36).slice(2, 8))),
+      name: name,
+      short: String(a.short || name.trim().slice(0, 1) || 'A'),
+      role: String(a.role || '협업 파트너'),
+      status: String(a.status || '대기 중'),
+      cls: String(a.cls || 'custom')
+    };
+  }
+
+  function getAis() {
+    var list = DEFAULT_AIS.slice();
+    var seen = { seomi: true, muse: true };
+    var r = state.remoteAis || {};
+    Object.keys(r).forEach(function (k) {
+      var a = r[k];
+      if (a && typeof a === 'object' && a.id && !seen[a.id]) {
+        seen[a.id] = true;
+        list.push(normalizeAi(a));
+      }
+    });
+    state.localAis.forEach(function (a) {
+      if (a && a.id && !seen[a.id]) { seen[a.id] = true; list.push(normalizeAi(a)); }
+    });
+    return list;
+  }
+
+  function normalizeMemo(m) {
+    return {
+      id: m.id || ('m-' + (m.ts || Date.now())),
+      senderId: m.senderId || 'owner',
+      senderName: m.senderName || '김성희 (대표)',
+      short: m.short || String(m.senderName || '성').slice(0, 1),
+      cls: m.cls || (m.senderId === 'owner' ? 'owner' : 'custom'),
+      text: String(m.text || ''),
+      ts: Number(m.ts) || 0,
+      time: m.time || formatTime(Number(m.ts) || Date.now())
+    };
+  }
+
+  function remoteMessageList() {
+    var out = [];
+    var o = state.remoteMessages || {};
+    Object.keys(o).forEach(function (k) {
+      var m = o[k];
+      if (!m || typeof m !== 'object' || !m.text) return;
+      out.push({
+        id: m.id || k,
+        senderId: m.senderId || 'ai',
+        senderName: m.senderName || 'AI',
+        short: m.short || String(m.senderName || 'AI').slice(0, 1),
+        cls: m.cls || 'custom',
+        text: String(m.text),
+        ts: Number(m.ts) || 0,
+        time: m.time || formatTime(Number(m.ts) || Date.now()),
+        seed: !!m.seed
+      });
+    });
+    out.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    return out;
+  }
+
+  function splitMessages() {
+    var remote = remoteMessageList();
+    var seeds = remote.filter(function (m) { return m.seed; });
+    var hasSeed = seeds.length > 0;
+    var log = hasSeed ? seeds : DEFAULT_MESSAGES.map(function (m) { return Object.assign({}, m, { seed: true }); });
+    var live = remote.filter(function (m) { return !m.seed; }).concat(state.localMemos.map(normalizeMemo));
+    live.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    log.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    return { log: log, live: live, hasSeed: hasSeed };
+  }
+
+  function getTasks() {
+    return DEFAULT_TASKS.map(function (t) {
+      var done = false;
+      if (state.dbUrl) {
+        var r = (state.remoteTasks || {})[t.id];
+        if (r && (r.done === true || r.done === 1 || r.done === '1' || r.done === 'true')) done = true;
+      } else {
+        done = !!state.localDone[t.id];
+      }
+      return { id: t.id, title: t.title, meta: t.meta, prompt: t.prompt, done: done };
+    });
+  }
+
+  function getSpeakers() {
+    var ais = getAis();
+    var list = [{ id: 'owner', label: '대표(나)', name: '김성희 (대표)', short: '성', cls: 'owner' }];
+    ais.forEach(function (a) {
+      var label = a.name;
+      if (a.id === 'seomi') label = '서미(피클)';
+      else if (a.id === 'muse') label = '뮤즈(Muse)';
+      list.push({ id: a.id, label: label, name: a.name, short: a.short || shortName(a.name).slice(0, 1), cls: a.cls || 'custom' });
+    });
+    return list;
+  }
+
+  /* ============================================================
+   * 6. 렌더링
+   * ============================================================ */
+  function dotClassFor(ai) {
+    if (ai.cls === 'muse' || ai.id === 'muse') return 'pink';
+    if (ai.cls === 'seomi' || ai.id === 'seomi') return 'lav';
+    return 'green';
+  }
+
+  function renderAll() {
+    renderConn();
+    renderAiCard();
+    renderChat();
+    renderComposer();
+    renderCeo();
+  }
+
+  function renderConn() {
+    var pill = document.getElementById('connPill');
+    var txt = document.getElementById('connPillText');
+    var dot = document.getElementById('connDot');
+    var live = document.getElementById('chatLive');
+    var hint = document.getElementById('composerHint');
+    if (!pill) return;
+
+    if (state.status === 'connected') {
+      pill.className = 'conn-pill connected';
+      dot.className = 'dot green pulse';
+      txt.textContent = '파이어베이스 실시간 연결';
+      live.textContent = '● 실시간 연결';
+      live.className = 'live-chip on';
+      hint.textContent = '실시간 연결됨 · 올린 메모는 파이어베이스(/messages.json)에 저장돼 모든 기기와 AI가 바로 읽어요.';
+    } else if (state.status === 'connecting') {
+      pill.className = 'conn-pill connecting';
+      dot.className = 'dot amber pulse';
+      txt.textContent = '파이어베이스 연결 중…';
+      live.textContent = '연결 중…';
+      live.className = 'live-chip';
+      hint.textContent = '파이어베이스에 연결하는 중이에요…';
+    } else if (state.status === 'error') {
+      pill.className = 'conn-pill error';
+      dot.className = 'dot red';
+      txt.textContent = '파이어베이스 연결 오류';
+      live.textContent = '연결 오류';
+      live.className = 'live-chip err';
+      hint.textContent = '파이어베이스에 연결하지 못했어요. 상단 배지를 눌러 주소와 규칙(테스트 모드)을 확인해 주세요.';
+    } else {
+      pill.className = 'conn-pill local';
+      dot.className = 'dot amber';
+      txt.textContent = '파이어베이스 연결 대기';
+      live.textContent = '로컬 모드';
+      live.className = 'live-chip';
+      hint.textContent = '로컬 모드 · 메모는 이 기기에만 저장돼요. 파이어베이스 연동 시 모든 기기와 뮤즈가 실시간으로 봐요.';
+    }
+  }
+
+  function renderAiCard() {
+    var ais = getAis();
+    var working = ais.filter(function (a) { return a.status === '일하는 중'; }).length;
+    var split = splitMessages();
+    var memos = split.log.length + split.live.length;
+    var pending = getTasks().filter(function (t) { return !t.done; }).length;
+
+    document.getElementById('aiTitle').textContent = 'AI 비서 ' + ais.length + '명이 사무실에 있어요';
+    document.getElementById('mWorking').textContent = working + '/' + ais.length;
+    document.getElementById('mAssigned').textContent = String(TODAY_WORK_COUNT);
+    document.getElementById('mMyTurn').textContent = String(pending);
+    document.getElementById('mMemos').textContent = String(memos);
+
+    document.getElementById('aiChips').innerHTML = ais.map(function (a) {
+      return '<div class="ai-chip"><span class="dot ' + dotClassFor(a) + '"></span>' +
+        '<span class="who">' + escapeHtml(a.name) + '</span>' +
+        '<span class="st">· ' + escapeHtml(a.status) + '</span></div>';
+    }).join('');
+
+    document.getElementById('chatSub').textContent = '사무실 ' + ais.length + '명 · 대표 김성희 · ' +
+      ais.map(function (a) { return shortName(a.name); }).join(' · ');
+
+    var floorMemo = document.getElementById('floorMemoTag');
+    if (floorMemo) floorMemo.textContent = '메모 ' + memos + '건';
+
+    var guest = document.getElementById('guestDesk');
+    var extra = ais.filter(function (a) { return a.id !== 'seomi' && a.id !== 'muse'; });
+    if (extra.length) {
+      guest.hidden = false;
+      guest.innerHTML = '<strong>함께 일하는 AI</strong>' + extra.map(function (a) {
+        return '<span class="guest-pill"><span class="dot ' + dotClassFor(a) + '"></span>' +
+          escapeHtml(a.name) + ' · ' + escapeHtml(a.role) + '</span>';
+      }).join('');
+    } else {
+      guest.hidden = true;
+      guest.innerHTML = '';
+    }
+  }
+
+  function messageHtml(m) {
+    var isOwner = m.senderId === 'owner';
+    var cls = m.cls || (isOwner ? 'owner' : 'seomi');
+    var short = m.short || (isOwner ? '성' : String(m.senderName || 'A').slice(0, 1));
+    var senderName = m.senderName || (isOwner ? '김성희 (대표)' : 'AI');
+    var time = m.time || formatTime(m.ts || Date.now());
+    return '<div class="msg-row' + (isOwner ? ' is-owner' : '') + '">' +
+      '<div class="avatar ' + escapeHtml(cls) + '" aria-hidden="true">' + escapeHtml(short) + '</div>' +
+      '<div class="msg-content">' +
+        '<div class="msg-sender">' + escapeHtml(senderName) + '</div>' +
+        '<div class="msg-bubble">' + escapeHtml(m.text) + '</div>' +
+        '<div class="msg-time">' + escapeHtml(time) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderChat() {
+    var body = document.getElementById('chatBody');
+    if (!body) return;
+    var nearBottom = (body.scrollHeight - body.scrollTop - body.clientHeight) < 80;
+    var prevTop = body.scrollTop;
+
+    var split = splitMessages();
+    var html = '';
+
+    if (split.log.length) {
+      html += '<div class="date-divider">12월 16일 수요일 · 오늘의 기록</div>';
+      html += split.log.map(messageHtml).join('');
+    }
+    if (split.live.length) {
+      html += '<div class="date-divider">' + (split.log.length ? '실시간 협업 메모' : '협업 메모') + '</div>';
+      html += split.live.map(messageHtml).join('');
+    }
+
+    var all = split.log.concat(split.live);
+    var hasMuse = all.some(function (m) { return m.senderId === 'muse'; });
+    if (!hasMuse) {
+      html += '<div class="sys-note">' +
+        (state.status === 'connected'
+          ? '뮤즈(Muse)가 메모를 남기면 여기에 실시간으로 나타나요.'
+          : '뮤즈(Muse)는 파이어베이스를 연결하면 이 채팅방에 함께 들어와요.') +
+        '</div>';
+    }
+
+    body.innerHTML = html;
+    if (nearBottom) body.scrollTop = body.scrollHeight;
+    else body.scrollTop = prevTop;
+
+    var banner = document.getElementById('seedBanner');
+    if (banner) banner.hidden = !(state.status === 'connected' && !split.hasSeed);
+  }
+
+  function renderComposer() {
+    var speakers = getSpeakers();
+    var found = speakers.some(function (s) { return s.id === state.speaker; });
+    if (!found) state.speaker = 'owner';
+
+    var row = document.getElementById('speakerRow');
+    if (row) {
+      row.innerHTML = speakers.map(function (s) {
+        return '<button type="button" class="sel-pill' + (s.id === state.speaker ? ' active' : '') +
+          '" data-speaker="' + escapeHtml(s.id) + '" aria-pressed="' + (s.id === state.speaker ? 'true' : 'false') + '">' +
+          escapeHtml(s.label) + '</button>';
+      }).join('');
+    }
+
+    var input = document.getElementById('chatInput');
+    if (!input) return;
+    var cur = speakers.filter(function (s) { return s.id === state.speaker; })[0] || speakers[0];
+    input.placeholder = state.speaker === 'owner'
+      ? '대표(나) 이름으로 협업 메모를 남기세요'
+      : cur.name + ' 이름으로 협업 메모나 보고를 남기세요';
+  }
+
+  function renderCeo() {
+    var tasks = getTasks();
+    var pending = tasks.filter(function (t) { return !t.done; }).length;
+    var list = document.getElementById('ceoList');
+    if (!list) return;
+
+    list.innerHTML = tasks.map(function (t) {
+      return '<div class="task-item' + (t.done ? ' done' : '') + '">' +
+        '<button type="button" class="task-check" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') +
+          '" aria-label="' + escapeHtml(t.title) + ' 완료 처리" data-toggle="' + escapeHtml(t.id) + '">✓</button>' +
+        '<div class="task-main">' +
+          '<div class="task-title">' + escapeHtml(t.title) + '</div>' +
+          '<div class="task-meta">' + escapeHtml(t.meta) + '</div>' +
+          '<button type="button" class="prompt-chip" data-copy="' + escapeHtml(t.prompt) + '">💬 “' + escapeHtml(t.prompt) + '”</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('ceoSub').textContent = pending > 0
+      ? '김성희 님 결정 대기 ' + pending + '건 · 체크하면 완료 처리돼요'
+      : '대표님 결정 대기 중인 안건이 없어요 🎉';
+
+    var badge = document.getElementById('ceoBadge');
+    badge.textContent = String(pending);
+    badge.hidden = pending === 0;
+
+    var floorTag = document.getElementById('floorCeoTag');
+    if (floorTag) floorTag.textContent = pending > 0 ? '확인 ' + pending + '건' : '확인 완료';
+
+    var chip = document.getElementById('ceoModeChip');
+    if (chip) {
+      var on = state.status === 'connected';
+      chip.textContent = on ? '실시간 동기화' : (state.dbUrl && state.status === 'error' ? '연결 오류' : '이 기기에 저장');
+      chip.className = 'live-chip' + (on ? ' on' : (state.status === 'error' ? ' err' : ''));
+    }
+  }
+
+  /* ============================================================
+   * 7. 동작: 탭, 채팅, 할 일, 초대
+   * ============================================================ */
+  function switchTab(name) {
+    if (!document.getElementById('tab-' + name)) return;
+    state.tab = name;
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-tab') === name;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle('active', panels[j].id === 'tab-' + name);
+    }
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    var activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn && activeBtn.scrollIntoView) {
+      try { activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function submitChat(ev) {
+    if (ev) ev.preventDefault();
+    var input = document.getElementById('chatInput');
+    var sendBtn = document.getElementById('sendBtn');
+    var text = (input.value || '').trim();
+    if (!text) { input.focus(); return; }
+
+    var speakers = getSpeakers();
+    var speaker = speakers.filter(function (s) { return s.id === state.speaker; })[0] || speakers[0];
+    var now = new Date();
+    var msg = {
+      id: 'm-' + now.getTime().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      senderId: speaker.id,
+      senderName: speaker.name,
+      short: speaker.short,
+      cls: speaker.cls,
+      text: text,
+      ts: now.getTime(),
+      time: formatTime(now.getTime())
+    };
+
+    if (state.dbUrl) {
+      if (state.status !== 'connected') {
+        showToast('파이어베이스에 연결되지 않아 저장할 수 없어요. 상단 배지에서 연동 상태를 확인해 주세요.');
+        return;
+      }
+      sendBtn.disabled = true;
+      dbPost('/messages.json', msg).then(function () {
+        input.value = '';
+        return refreshFromDb().catch(function () {});
+      }).catch(function () {
+        showToast('파이어베이스에 저장하지 못했어요. 연결 상태를 확인해 주세요.');
+      }).then(function () {
+        sendBtn.disabled = false;
+      });
+      return;
+    }
+
+    // 로컬 모드
+    lsSet(LS.memoPrefix + msg.id, JSON.stringify(msg));
+    state.localMemos.push(msg);
+    state.localMemos.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    input.value = '';
+    renderAll();
+    var body = document.getElementById('chatBody');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+
+  function toggleTask(id) {
+    var tasks = getTasks();
+    var t = tasks.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    var next = !t.done;
+
+    if (state.dbUrl) {
+      if (state.status !== 'connected') {
+        showToast('파이어베이스에 연결되지 않아 저장할 수 없어요.');
+        return;
+      }
+      var payload = { id: t.id, title: t.title, done: next, updatedAt: Date.now() };
+      dbPut('/tasks/' + encodeURIComponent(id) + '.json', payload).then(function () {
+        state.remoteTasks = Object.assign({}, state.remoteTasks, (function () { var o = {}; o[id] = payload; return o; })());
+        renderAll();
+      }).catch(function () {
+        showToast('파이어베이스에 저장하지 못했어요.');
+      });
+      return;
+    }
+
+    if (next) { state.localDone[id] = true; lsSet(LS.taskPrefix + id, '1'); }
+    else { delete state.localDone[id]; lsSet(LS.taskPrefix + id, '0'); }
+    renderAll();
+  }
+
+  function seedDefaults() {
+    if (state.status !== 'connected') return;
+    var payload = {};
+    DEFAULT_MESSAGES.forEach(function (m, i) {
+      payload['seed-' + (i + 1)] = {
+        id: 'seed-' + (i + 1), senderId: m.senderId, senderName: m.senderName,
+        short: m.short, cls: m.cls, text: m.text, ts: m.ts, time: m.time, seed: true
+      };
+    });
+    dbPatch('/messages.json', payload).then(function () {
+      return refreshFromDb();
+    }).then(function () {
+      showToast('오늘의 기록을 파이어베이스에 올렸어요.');
+    }).catch(function () {
+      showToast('기록을 올리지 못했어요. 연결 상태를 확인해 주세요.');
+    });
+  }
+
+  function addAi(name, role, statusVal) {
+    var now = Date.now();
+    var raw = {
+      id: 'ai-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 5),
+      name: name,
+      short: name.trim().slice(0, 1) || 'A',
+      role: role || '협업 파트너',
+      status: statusVal || '대기 중',
+      cls: 'custom',
+      createdAt: now
+    };
+    var ai = normalizeAi(raw);
+    state.localAis.push(ai);
+    lsSet(LS.aiPrefix + ai.id, JSON.stringify(ai));
+
+    if (state.dbUrl && state.status === 'connected') {
+      dbPut('/ais/' + encodeURIComponent(ai.id) + '.json', ai).then(function () {
+        return refreshFromDb().catch(function () {});
+      }).catch(function () {
+        showToast('초대는 이 기기에만 저장됐어요. 파이어베이스 저장에 실패했어요.');
+      });
+    }
+    renderAll();
+    showToast(ai.name + ' 님을 사무실에 초대했어요.');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('문장을 복사했어요. 그대로 보내 보세요.');
+      }).catch(function () {
+        showToast('복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요.');
+      });
+    } else {
+      showToast('복사가 안 돼요. 문장을 길게 눌러 복사해 주세요.');
+    }
+  }
+
+  /* ============================================================
+   * 8. 모달
+   * ============================================================ */
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function anyModalOpen() {
+    return !document.getElementById('firebaseModal').hidden || !document.getElementById('inviteModal').hidden;
+  }
+
+  function fbHost() {
+    try { return new URL(state.dbUrl).host; } catch (e) { return state.dbUrl; }
+  }
+
+  function syncFirebaseModal() {
+    var box = document.getElementById('fbStatusBox');
+    var title, detail, dotCls = 'amber', boxCls = '';
+    if (state.status === 'connected') {
+      title = '실시간 연결됨'; dotCls = 'green';
+      detail = fbHost() + ' · 마지막 동기화 ' + formatTime(state.lastSync || Date.now());
+      boxCls = ' ok';
+    } else if (state.status === 'connecting') {
+      title = '연결하는 중…'; detail = fbHost();
+    } else if (state.status === 'error') {
+      title = '연결 오류'; dotCls = 'red'; boxCls = ' err';
+      detail = (state.error || '') + (state.dbUrl ? ' · ' + fbHost() : '');
+    } else {
+      title = '아직 연결 전 — 로컬 모드로 동작 중';
+      detail = 'DB 주소를 넣으면 채팅·대표실 체크·초대한 AI가 모든 기기와 실시간으로 동기화돼요.';
+    }
+    box.className = 'fb-status' + boxCls;
+    box.innerHTML = '<span class="dot ' + dotCls + '" style="margin-top:5px"></span>' +
+      '<div><div class="t">' + escapeHtml(title) + '</div><div class="s">' + escapeHtml(detail) + '</div></div>';
+
+    var hasDb = !!state.dbUrl;
+    document.getElementById('fbClearBtn').hidden = !hasDb;
+    document.getElementById('fbRetryBtn').hidden = !(hasDb && state.status !== 'connecting');
+    document.getElementById('fbError').textContent = state.status === 'error' ? (state.error || '') : '';
+  }
+
+  function openFirebaseModal() {
+    document.getElementById('fbUrlInput').value = state.dbUrl || '';
+    document.getElementById('fbError').textContent = '';
+    syncFirebaseModal();
+    openModal('firebaseModal');
+  }
+
+  function saveFirebaseFromModal() {
+    var raw = document.getElementById('fbUrlInput').value;
+    var errEl = document.getElementById('fbError');
+    var clean = normalizeDbUrl(raw);
+    if (!clean) {
+      errEl.textContent = 'Firebase Realtime Database 주소를 넣어 주세요. 예: https://내프로젝트-default-rtdb.firebaseio.com';
+      return;
+    }
+    errEl.textContent = '';
+    lsSet(LS.db, clean);
+    document.getElementById('fbUrlInput').value = clean;
+    connectFirebase(clean).then(function () {
+      syncFirebaseModal();
+      if (state.status === 'connected') showToast('파이어베이스에 실시간으로 연결됐어요.');
+    });
+    syncFirebaseModal();
+  }
+
+  function clearFirebase() {
+    lsDel(LS.db);
+    teardown();
+    state.dbUrl = ''; state.status = 'local'; state.error = '';
+    state.remoteMessages = {}; state.remoteTasks = {}; state.remoteAis = {}; state.lastSync = null;
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('db')) { u.searchParams.delete('db'); history.replaceState(null, '', u.toString()); }
+    } catch (e) {}
+    renderAll();
+    syncFirebaseModal();
+    showToast('파이어베이스 연결을 해제했어요. 이제 로컬 모드로 동작해요.');
+  }
+
+  function openInviteModal() {
+    document.getElementById('inviteForm').reset();
+    openModal('inviteModal');
+    setTimeout(function () { var n = document.getElementById('inviteName'); if (n) n.focus(); }, 60);
+  }
+
+  /* ============================================================
+   * 9. 초기화 & 이벤트
+   * ============================================================ */
+  function bindEvents() {
+    // 탭
+    document.querySelector('.tabs').addEventListener('click', function (e) {
+      var btn = e.target.closest('.tab-btn');
+      if (btn) switchTab(btn.getAttribute('data-tab'));
+    });
+    // 평면도 방 → 탭 이동
+    var floor = document.querySelector('.floor');
+    if (floor) {
+      floor.addEventListener('click', function (e) {
+        var room = e.target.closest('.room');
+        if (room) switchTab(room.getAttribute('data-goto'));
+      });
+    }
+    // 채팅 화자 선택
+    document.getElementById('speakerRow').addEventListener('click', function (e) {
+      var btn = e.target.closest('.sel-pill');
+      if (!btn) return;
+      state.speaker = btn.getAttribute('data-speaker');
+      renderComposer();
+    });
+    // 빠른 문장
+    document.getElementById('quickRow').addEventListener('click', function (e) {
+      var chip = e.target.closest('.quick-chip');
+      if (!chip) return;
+      var input = document.getElementById('chatInput');
+      input.value = chip.getAttribute('data-quick');
+      input.focus();
+    });
+    // 메모 보내기
+    document.getElementById('composerForm').addEventListener('submit', submitChat);
+    // 오늘 기록 올리기
+    document.getElementById('seedBtn').addEventListener('click', seedDefaults);
+    // 대표실: 체크 / 문장 복사
+    document.getElementById('ceoList').addEventListener('click', function (e) {
+      var check = e.target.closest('.task-check');
+      if (check) { toggleTask(check.getAttribute('data-toggle')); return; }
+      var prompt = e.target.closest('.prompt-chip');
+      if (prompt) copyText(prompt.getAttribute('data-copy'));
+    });
+    // 파이어베이스 모달 열기
+    document.getElementById('openFirebase').addEventListener('click', openFirebaseModal);
+    document.getElementById('connPill').addEventListener('click', openFirebaseModal);
+    // 초대 모달 열기
+    document.getElementById('openInvite').addEventListener('click', openInviteModal);
+    // 모달 공통: 닫기 / 바깥 클릭 / Esc
+    ['firebaseModal', 'inviteModal'].forEach(function (id) {
+      var back = document.getElementById(id);
+      back.addEventListener('click', function (e) {
+        if (e.target === back) closeModal(id);
+        var closer = e.target.closest('[data-close]');
+        if (closer && closer.getAttribute('data-close') === id) closeModal(id);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && anyModalOpen()) {
+        if (!document.getElementById('inviteModal').hidden) closeModal('inviteModal');
+        else closeModal('firebaseModal');
+      }
+    });
+    // 파이어베이스 모달 버튼
+    document.getElementById('fbSaveBtn').addEventListener('click', saveFirebaseFromModal);
+    document.getElementById('fbClearBtn').addEventListener('click', clearFirebase);
+    document.getElementById('fbRetryBtn').addEventListener('click', function () {
+      if (!state.dbUrl) return;
+      connectFirebase(state.dbUrl).then(function () { syncFirebaseModal(); });
+      syncFirebaseModal();
+    });
+    document.getElementById('fbUrlInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); saveFirebaseFromModal(); }
+    });
+    // 초대 폼
+    document.getElementById('inviteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('inviteName').value.trim();
+      if (!name) { document.getElementById('inviteName').focus(); return; }
+      var role = document.getElementById('inviteRole').value.trim();
+      var st = document.getElementById('inviteStatus').value;
+      addAi(name, role, st);
+      closeModal('inviteModal');
+    });
+  }
+
+  function setDateLabel() {
+    var el = document.getElementById('todayLabel');
+    if (!el) return;
+    try {
+      var fmt = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' });
+      el.textContent = fmt.format(new Date());
+    } catch (e) {
+      el.textContent = '';
+    }
+  }
+
+  function init() {
+    loadLocal();
+    setDateLabel();
+    bindEvents();
+
+    // 첫 탭: 해시(#ceo 등)가 있으면 그 탭, 없으면 사내 채팅방
+    var h = (location.hash || '').replace('#', '');
+    if (h && document.getElementById('tab-' + h)) switchTab(h);
+    else switchTab('chat');
+
+    var url = resolveDbUrl();
+    connectFirebase(url || '');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
